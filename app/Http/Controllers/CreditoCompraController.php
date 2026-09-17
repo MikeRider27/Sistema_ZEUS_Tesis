@@ -40,7 +40,8 @@ class CreditoCompraController extends Controller
             ))
             ->when($estado !== null && $estado !== '', fn ($q) => $q->where('id_estado', $estado))
             ->orderByDesc('id_ncredcomp')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.creditocompra.index', [
             'notas' => $notas,

@@ -52,7 +52,8 @@ class FacturaCompraController extends Controller
             ))
             ->when($estado !== null && $estado !== '', fn ($q) => $q->where('id_estado', $estado))
             ->orderByDesc('id_compra')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.facturacompra.index', [
             'facturas' => $facturas,

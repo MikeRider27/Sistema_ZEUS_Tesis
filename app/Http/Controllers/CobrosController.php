@@ -53,7 +53,8 @@ class CobrosController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderByDesc('id_cobros')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.cobros.index', [
             'cobros' => $cobros,

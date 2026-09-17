@@ -25,7 +25,8 @@ class UsuarioController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_usu')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.usuario.index', compact('usuarios', 'buscar'));
     }

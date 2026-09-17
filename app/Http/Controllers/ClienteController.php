@@ -22,7 +22,8 @@ class ClienteController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_cliente')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.cliente.index', [
             'clientes' => $clientes,

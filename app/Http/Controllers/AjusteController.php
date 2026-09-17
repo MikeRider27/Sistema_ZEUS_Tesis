@@ -40,7 +40,8 @@ class AjusteController extends Controller
             ->when($buscar, fn ($q) => $q->whereRaw('id_ajuste::text like ?', ['%'.$buscar.'%']))
             ->when($estado !== null && $estado !== '', fn ($q) => $q->where('id_estado', $estado))
             ->orderByDesc('id_ajuste')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         $lineas = DetalleAjuste::whereIn('id_ajuste', $ajustes->pluck('id_ajuste'))
             ->get()

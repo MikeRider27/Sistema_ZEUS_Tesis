@@ -38,7 +38,8 @@ class OrdenCompraController extends Controller
             ))
             ->when($estado !== null && $estado !== '', fn ($q) => $q->where('id_estado', $estado))
             ->orderByDesc('id_ord_compra')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.ordencompra.index', [
             'ordenes' => $ordenes,

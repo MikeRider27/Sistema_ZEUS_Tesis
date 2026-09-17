@@ -21,7 +21,8 @@ class ProveedorController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_proveedor')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.proveedor.index', [
             'proveedores' => $proveedores,

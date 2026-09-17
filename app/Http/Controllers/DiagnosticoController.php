@@ -49,7 +49,8 @@ class DiagnosticoController extends Controller
                     ));
             }))
             ->orderByDesc('id_diagnostico')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.diagnostico.index', compact('diagnosticos', 'buscar'));
     }

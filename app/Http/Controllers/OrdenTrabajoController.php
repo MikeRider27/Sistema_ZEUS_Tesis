@@ -49,7 +49,8 @@ class OrdenTrabajoController extends Controller
                     ));
             }))
             ->orderByDesc('id_ordtrab')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.ordentrabajo.index', compact('ordenes', 'buscar'));
     }

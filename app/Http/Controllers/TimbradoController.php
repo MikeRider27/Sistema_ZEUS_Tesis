@@ -20,7 +20,8 @@ class TimbradoController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_timbrado')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.timbrado.index', [
             'timbrados' => $timbrados,

@@ -41,7 +41,8 @@ class AperturacierreController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderByDesc('id_apcica')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         $esperados = [];
         foreach ($aperturas as $apertura) {

@@ -54,7 +54,8 @@ class FacturaController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderByDesc('id_factura')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.factura.index', compact('facturas', 'buscar'));
     }

@@ -19,7 +19,8 @@ class NacionalidadController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_nacionalidad')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.nacionalidad.index', compact('nacionalidades', 'buscar'));
     }

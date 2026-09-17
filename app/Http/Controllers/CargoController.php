@@ -19,7 +19,8 @@ class CargoController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_cargo')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.cargo.index', compact('cargos', 'buscar'));
     }

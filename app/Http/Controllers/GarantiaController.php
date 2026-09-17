@@ -35,7 +35,8 @@ class GarantiaController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_garantia')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         $motivos = MotivoGarantia::all()->keyBy(fn ($m) => $m->getRawOriginal('id_motgar'));
 

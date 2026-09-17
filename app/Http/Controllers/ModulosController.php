@@ -19,7 +19,8 @@ class ModulosController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_modulo')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.modulos.index', compact('modulos', 'buscar'));
     }

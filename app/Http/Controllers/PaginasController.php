@@ -20,7 +20,8 @@ class PaginasController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_pag')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.paginas.index', compact('paginas', 'buscar'));
     }

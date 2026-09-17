@@ -37,7 +37,8 @@ class RemisionController extends Controller
             ))
             ->when($estado !== null && $estado !== '', fn ($q) => $q->where('id_estado', $estado))
             ->orderByDesc('id_remision')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.remision.index', [
             'remisiones' => $remisiones,

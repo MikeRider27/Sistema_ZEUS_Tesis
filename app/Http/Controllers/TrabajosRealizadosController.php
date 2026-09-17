@@ -47,7 +47,8 @@ class TrabajosRealizadosController extends Controller
                     ->orWhereRaw('upper(observacion) like upper(?)', [$like]);
             }))
             ->orderByDesc('id_trabreal')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.trabajorealizado.index', compact('trabajos', 'buscar'));
     }

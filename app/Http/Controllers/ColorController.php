@@ -19,7 +19,8 @@ class ColorController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_color')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.color.index', compact('colores', 'buscar'));
     }

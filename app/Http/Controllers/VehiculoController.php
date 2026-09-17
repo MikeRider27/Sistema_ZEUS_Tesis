@@ -26,7 +26,8 @@ class VehiculoController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_vehiculo')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         // Enriquecer con marca/modelo/tipo via det_modelo (relacion compuesta,
         // sin FK directa en el modelo Vehiculo).

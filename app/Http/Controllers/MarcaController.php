@@ -19,7 +19,8 @@ class MarcaController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_marca')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.marca.index', compact('marcas', 'buscar'));
     }

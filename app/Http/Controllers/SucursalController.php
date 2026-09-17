@@ -19,7 +19,8 @@ class SucursalController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_sucursal')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.sucursal.index', compact('sucursales', 'buscar'));
     }

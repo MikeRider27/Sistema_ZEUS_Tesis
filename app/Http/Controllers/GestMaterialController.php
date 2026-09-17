@@ -56,7 +56,8 @@ class GestMaterialController extends Controller
                     ));
             }))
             ->orderByDesc('id_gmaterial')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.gestionmateriales.index', compact('gestiones', 'buscar'));
     }

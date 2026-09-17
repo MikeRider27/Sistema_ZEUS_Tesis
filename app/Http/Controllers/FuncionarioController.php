@@ -21,7 +21,8 @@ class FuncionarioController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_funcionario')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.funcionario.index', compact('funcionarios', 'buscar'));
     }

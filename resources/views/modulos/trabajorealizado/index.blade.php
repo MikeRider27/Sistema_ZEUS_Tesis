@@ -80,6 +80,7 @@
                 </tbody>
             </table>
         </div>
+        <div style="margin:15px;">{{ $trabajos->links() }}</div>
         @else
         <div class="alert alert-info flat" style="margin:15px;">
             <span class="glyphicon glyphicon-info-sign"></span> No se han registrado trabajos realizados...

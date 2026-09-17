@@ -57,7 +57,8 @@ class RecepcionController extends Controller
                     ));
             }))
             ->orderByDesc('id_recepcion')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.recepcion.index', [
             'recepciones' => $recepciones,

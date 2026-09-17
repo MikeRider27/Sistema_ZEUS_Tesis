@@ -47,7 +47,8 @@ class ControlCalidadController extends Controller
                     ->orWhereRaw('id_trabreal::text like ?', [$like]);
             }))
             ->orderByDesc('id_ccalidad')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.controlcalidad.index', compact('controles', 'buscar'));
     }

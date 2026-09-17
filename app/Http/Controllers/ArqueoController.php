@@ -59,7 +59,8 @@ class ArqueoController extends Controller
             ->groupBy('arqueo.id_apcica', 'arqueo.fecha', 'arqueo.id_forma', 'caja.caj_des', 'formapago.for_nombre', 'aperturacierrecaja.monto_inicio')
             ->orderByDesc('arqueo.fecha')
             ->orderByDesc('arqueo.id_apcica')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.arqueo.index', compact('grupos', 'buscar'));
     }

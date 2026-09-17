@@ -50,7 +50,8 @@ class PresupuestoController extends Controller
                     ));
             }))
             ->orderByDesc('id_presupuesto')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.presupuesto.index', compact('presupuestos', 'buscar'));
     }
