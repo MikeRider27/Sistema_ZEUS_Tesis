@@ -284,7 +284,7 @@ class GestMaterialController extends Controller
             DB::table('stock')
                 ->where('id_material', $fila['id_material'])
                 ->where('id_deposito', $fila['id_deposito'])
-                ->update(['cantidad' => (string) $nueva]);
+                ->update(['cantidad' => $nueva]);
         }
     }
 }

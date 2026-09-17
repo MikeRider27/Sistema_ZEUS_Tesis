@@ -19,7 +19,8 @@ class CiudadController extends Controller
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_ciudad')
-            ->get();
+            ->paginate(20)
+            ->withQueryString();
 
         return view('modulos.ciudad.index', compact('ciudades', 'buscar'));
     }

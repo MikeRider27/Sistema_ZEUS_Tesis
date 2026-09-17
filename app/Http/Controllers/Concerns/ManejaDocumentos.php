@@ -65,14 +65,12 @@ trait ManejaDocumentos
             DB::table('stock')->insert([
                 'id_material' => $idMaterial,
                 'id_deposito' => $idDeposito,
-                'cantidad' => '0',
+                'cantidad' => 0,
             ]);
         }
     }
 
-    /**
-     * Apply a signed delta to stock.cantidad (stored as varchar in golden_zeus).
-     */
+    /** Apply a signed delta to stock.cantidad. */
     protected function moverStock(int $idMaterial, int $idDeposito, int $delta): void
     {
         $this->asegurarStock($idMaterial, $idDeposito);
@@ -85,7 +83,7 @@ trait ManejaDocumentos
         DB::table('stock')
             ->where('id_material', $idMaterial)
             ->where('id_deposito', $idDeposito)
-            ->update(['cantidad' => (string) ($actual + $delta)]);
+            ->update(['cantidad' => $actual + $delta]);
     }
 
     /** Materials, ordered for the line-item selects. */

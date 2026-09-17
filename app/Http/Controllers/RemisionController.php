@@ -130,8 +130,7 @@ class RemisionController extends Controller
             DetalleRemision::create([
                 'id_remision' => $idRemision,
                 'id_material' => (int) $fila['id_material'],
-                // detalle_remision.cantidad is a varchar column in golden_zeus.
-                'cantidad' => (string) (int) $fila['cantidad'],
+                'cantidad' => (int) $fila['cantidad'],
             ]);
         }
     }
@@ -144,8 +143,7 @@ class RemisionController extends Controller
     {
         return [
             'id_depositoorigen' => $datos['id_depositoorigen'],
-            // remision.id_depositodestino is a varchar column with no FK.
-            'id_depositodestino' => (string) $datos['id_depositodestino'],
+            'id_depositodestino' => $datos['id_depositodestino'],
             'fecha_transferencia' => $datos['fecha_transferencia'],
             'fecha_recibido' => $datos['fecha_recibido'],
             'observacion' => $datos['observacion'] ?? '',

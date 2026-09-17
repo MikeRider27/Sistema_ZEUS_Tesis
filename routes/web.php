@@ -8,7 +8,8 @@ Route::get('/', fn () => redirect()->route('dashboard'));
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [LoginController::class, 'login']);
+    Route::post('login', [LoginController::class, 'login'])
+        ->middleware('throttle:5,1'); // 5 intentos por minuto por IP+usuario
 });
 
 Route::post('logout', [LoginController::class, 'logout'])

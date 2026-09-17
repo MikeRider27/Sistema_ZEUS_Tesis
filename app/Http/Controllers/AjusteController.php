@@ -162,8 +162,7 @@ class AjusteController extends Controller
                 'id_ajuste' => $idAjuste,
                 'id_material' => $idMaterial,
                 'id_deposito' => $idDeposito,
-                // detalle_ajuste.cantidad_ajuste is a varchar column in golden_zeus.
-                'cantidad_ajuste' => (string) $cantidad,
+                'cantidad_ajuste' => $cantidad,
                 'id_motivoajuste' => (int) $fila['id_motivoajuste'],
             ]);
         }

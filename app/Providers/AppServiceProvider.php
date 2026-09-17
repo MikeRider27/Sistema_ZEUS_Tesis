@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,5 +27,10 @@ class AppServiceProvider extends ServiceProvider
         Route::macro('permittedResource', function (string $slug, string $controller) {
             return Route::resource($slug, $controller)->middleware(['auth', "permiso:{$slug}"]);
         });
+
+        // AdminLTE uses Bootstrap 3; Laravel's built-in pagination views target
+        // Bootstrap 4/5 markup (page-item/page-link), so every {{ $x->links() }}
+        // uses this view instead.
+        Paginator::defaultView('vendor.pagination.bootstrap-3');
     }
 }
