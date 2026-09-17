@@ -64,7 +64,7 @@ class Usuario extends Authenticatable
             ->with(['paginas' => function ($q) {
                 $q->whereHas('permisos', function ($q2) {
                     $q2->where('id_grupo', $this->id_grupo)->where('leer', true);
-                })->orderBy('pag_nombre');
+                })->orderBy('id_pag');
             }])
             ->orderBy('id_modulo')
             ->get();
