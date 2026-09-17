@@ -8,7 +8,7 @@ class Pedido extends Model
 {
     protected $table = 'pedido';
     protected $primaryKey = 'id_pedido';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_pedido'];
 
     public function estado()

@@ -8,7 +8,7 @@ class GestMaterial extends Model
 {
     protected $table = 'gest_material';
     protected $primaryKey = 'id_gmaterial';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_gmaterial'];
 
     public function estado()

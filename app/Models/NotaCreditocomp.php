@@ -8,7 +8,7 @@ class NotaCreditocomp extends Model
 {
     protected $table = 'nota_creditocomp';
     protected $primaryKey = 'id_ncredcomp';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ncredcomp'];
 
     public function estado()

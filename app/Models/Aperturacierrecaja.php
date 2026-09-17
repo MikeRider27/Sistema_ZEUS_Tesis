@@ -8,7 +8,7 @@ class Aperturacierrecaja extends Model
 {
     protected $table = 'aperturacierrecaja';
     protected $primaryKey = 'id_apcica';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_apcica'];
 
     public function caja()

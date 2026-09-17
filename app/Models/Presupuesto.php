@@ -8,7 +8,7 @@ class Presupuesto extends Model
 {
     protected $table = 'presupuesto';
     protected $primaryKey = 'id_presupuesto';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_presupuesto'];
 
     public function cliente()

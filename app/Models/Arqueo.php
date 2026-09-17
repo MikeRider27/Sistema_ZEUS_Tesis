@@ -8,7 +8,7 @@ class Arqueo extends Model
 {
     protected $table = 'arqueo';
     protected $primaryKey = 'id_arqueo';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_arqueo'];
 
     public function aperturacierrecaja()

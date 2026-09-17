@@ -8,7 +8,7 @@ class FacturaCompra extends Model
 {
     protected $table = 'factura_compra';
     protected $primaryKey = 'id_compra';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_compra'];
 
     public function estado()

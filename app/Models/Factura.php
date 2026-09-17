@@ -8,7 +8,7 @@ class Factura extends Model
 {
     protected $table = 'factura';
     protected $primaryKey = 'id_factura';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_factura'];
 
     public function cliente()

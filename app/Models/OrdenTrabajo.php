@@ -8,7 +8,7 @@ class OrdenTrabajo extends Model
 {
     protected $table = 'orden_trabajo';
     protected $primaryKey = 'id_ordtrab';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ordtrab'];
 
     public function estado()

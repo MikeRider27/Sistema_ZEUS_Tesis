@@ -8,7 +8,7 @@ class Remision extends Model
 {
     protected $table = 'remision';
     protected $primaryKey = 'id_remision';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_remision'];
 
     public function deposito()

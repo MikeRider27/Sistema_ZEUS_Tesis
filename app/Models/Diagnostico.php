@@ -8,7 +8,7 @@ class Diagnostico extends Model
 {
     protected $table = 'diagnostico';
     protected $primaryKey = 'id_diagnostico';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_diagnostico'];
 
     public function estado()

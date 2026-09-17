@@ -8,7 +8,7 @@ class TrabajosRealizados extends Model
 {
     protected $table = 'trabajos_realizados';
     protected $primaryKey = 'id_trabreal';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_trabreal'];
 
     public function estado()

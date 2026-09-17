@@ -8,7 +8,7 @@ class Garantia extends Model
 {
     protected $table = 'garantia';
     protected $primaryKey = 'id_garantia';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_garantia'];
 
     public function estado()

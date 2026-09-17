@@ -8,7 +8,7 @@ class Cobros extends Model
 {
     protected $table = 'cobros';
     protected $primaryKey = 'id_cobros';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_cobros'];
 
     public function aperturacierrecaja()

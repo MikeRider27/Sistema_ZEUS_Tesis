@@ -8,7 +8,7 @@ class NotaDebitocomp extends Model
 {
     protected $table = 'nota_debitocomp';
     protected $primaryKey = 'id_ndebcomp';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ndebcomp'];
 
     public function estado()

@@ -8,7 +8,7 @@ class ControlCalidad extends Model
 {
     protected $table = 'control_calidad';
     protected $primaryKey = 'id_ccalidad';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ccalidad'];
 
     public function estado()

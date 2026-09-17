@@ -8,7 +8,7 @@ class Recepcion extends Model
 {
     protected $table = 'recepcion';
     protected $primaryKey = 'id_recepcion';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_recepcion'];
 
     public function cliente()

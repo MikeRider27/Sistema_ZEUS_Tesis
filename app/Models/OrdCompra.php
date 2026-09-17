@@ -8,7 +8,7 @@ class OrdCompra extends Model
 {
     protected $table = 'ord_compra';
     protected $primaryKey = 'id_ord_compra';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ord_compra'];
 
     public function estado()

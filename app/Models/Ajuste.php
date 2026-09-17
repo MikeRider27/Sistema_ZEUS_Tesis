@@ -8,7 +8,7 @@ class Ajuste extends Model
 {
     protected $table = 'ajuste';
     protected $primaryKey = 'id_ajuste';
-    public $timestamps = false;
+    public $timestamps = true;
     protected $guarded = ['id_ajuste'];
 
     public function sucursal()
