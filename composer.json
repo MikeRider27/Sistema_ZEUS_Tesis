@@ -1,12 +1,12 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "mavc/sistema-zeus",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "Sistema ZEUS: gestión de taller mecánico y venta de repuestos (Laravel + PostgreSQL).",
+    "keywords": ["laravel", "postgresql", "taller", "facturacion"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0"
     },
@@ -74,6 +74,9 @@
     },
     "config": {
         "optimize-autoloader": true,
+        "platform": {
+            "php": "8.4.27"
+        },
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
