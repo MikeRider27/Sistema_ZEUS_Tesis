@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Services\Sifen\Contracts\ClienteSifen;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
@@ -13,7 +14,18 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // SIFEN client chosen by config/sifen.php (SIFEN_DRIVER). Until a real
+        // integration exists this is ClientePendiente.
+        $this->app->bind(ClienteSifen::class, function ($app) {
+            $driver = config('sifen.driver');
+            $clase = config("sifen.drivers.{$driver}");
+
+            if (! $clase || ! is_subclass_of($clase, ClienteSifen::class)) {
+                throw new \InvalidArgumentException("SIFEN_DRIVER desconocido: [{$driver}].");
+            }
+
+            return $app->make($clase);
+        });
     }
 
     /**

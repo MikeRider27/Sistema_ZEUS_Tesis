@@ -11,6 +11,7 @@ use App\Models\IvaVenta;
 use App\Models\Piezas;
 use App\Models\Presupuesto;
 use App\Models\Timbrado;
+use App\Services\Sifen\FacturacionElectronica;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -37,9 +38,14 @@ use Illuminate\View\View;
  *    para Contado, `cantcuota` cuotas cada `intervalo` dias para Credito.
  *  - El numero de factura sale del timbrado (`tim_actual` + 1) y se actualiza
  *    el timbrado dentro de la transaccion.
+ *  - Factura electronica: despues de guardar, se registra para la SIFEN
+ *    (App\Services\Sifen). Sin integracion queda "Pendiente de integracion
+ *    con la SIFEN"; la venta nunca se bloquea por la SIFEN.
  */
 class FacturaController extends Controller
 {
+    public function __construct(private FacturacionElectronica $sifen) {}
+
     private const ESTADO_ANULADO = 0;
     private const ESTADO_VIGENTE = 1;
     private const ESTADO_PENDIENTE = 2;
@@ -48,7 +54,7 @@ class FacturaController extends Controller
     {
         $buscar = $this->filtroTexto($request);
 
-        $facturas = Factura::with(['cliente', 'estado', 'timbrado', 'sucursal', 'usuario'])
+        $facturas = Factura::with(['cliente', 'estado', 'timbrado', 'sucursal', 'usuario', 'facturaElectronica'])
             ->when($buscar, fn ($q) => $q->whereRaw(
                 "(id_factura::text || nro_factura::text || upper(tipo) || fecha::text) like upper(?)",
                 ['%'.$buscar.'%']
@@ -111,14 +117,18 @@ class FacturaController extends Controller
             return $factura;
         });
 
+        // Electronic invoice: queued for SIFEN, or marked pending while
+        // there's no integration. Never blocks the sale.
+        $sifen = $this->sifen->registrar($factura);
+
         return redirect()
             ->route('factura.index')
-            ->with('status', "Factura Nº {$factura->nro_factura} registrada correctamente (total ".number_format((int) $factura->monto, 0, ',', '.').').');
+            ->with('status', "Factura Nº {$factura->nro_factura} registrada correctamente (total ".number_format((int) $factura->monto, 0, ',', '.').'). SIFEN: '.$sifen->estado->etiqueta().'.');
     }
 
     public function show(Factura $factura): View
     {
-        $factura->load(['cliente', 'estado', 'timbrado', 'sucursal', 'usuario', 'ivaVentas', 'cuentasAcobrares.estado']);
+        $factura->load(['cliente', 'estado', 'timbrado', 'sucursal', 'usuario', 'ivaVentas', 'cuentasAcobrares.estado', 'facturaElectronica']);
 
         $detalles = DetalleFactura::with('piezas.impuesto')
             ->where('id_factura', $factura->id_factura)
@@ -182,6 +192,8 @@ class FacturaController extends Controller
             $this->guardarCuotas($factura->refresh());
         });
 
+        $this->sifen->registrar($factura);
+
         return redirect()
             ->route('factura.index')
             ->with('status', "Factura Nº {$factura->nro_factura} actualizada correctamente.");
@@ -207,6 +219,8 @@ class FacturaController extends Controller
             CuentasAcobrar::where('id_factura', $factura->id_factura)
                 ->update(['id_estado' => self::ESTADO_ANULADO]);
         });
+
+        $this->sifen->anular($factura);
 
         return back()->with('status', "Factura Nº {$factura->nro_factura} anulada correctamente.");
     }

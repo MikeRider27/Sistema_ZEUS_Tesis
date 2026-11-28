@@ -183,6 +183,31 @@ de permisos (lectura / inserción / edición / borrado), administrable desde
   `label`…), así que las vistas nuevas solo necesitan las clases habituales
   de AdminLTE/Bootstrap 3. Evitá los colores inline: rompen la consistencia.
 
+## Facturación electrónica (SIFEN)
+
+El sistema está preparado para la SIFEN (facturación electrónica de la SET).
+La factura **siempre** se genera y es válida en ZEUS; su versión electrónica
+se registra en la tabla `factura_electronica` y se envía en segundo plano
+(worker de colas), así una caída de la SIFEN nunca bloquea una venta.
+
+- **Hoy no hay integración** (`SIFEN_DRIVER=pendiente`): cada factura muestra
+  **"Pendiente de integración con la SIFEN"** en el listado, en su detalle y
+  en el mensaje al generarla.
+- **Para integrar:** crear una clase que implemente
+  `App\Services\Sifen\Contracts\ClienteSifen` (web services de la SET o una
+  API de terceros), registrarla en `drivers` de `config/sifen.php`, completar
+  las variables `SIFEN_*` del `.env` (RUC, certificado, CSC, ...), poner su
+  clave en `SIFEN_DRIVER` y correr
+  `docker compose exec app php artisan sifen:enviar-pendientes` para enviar
+  las facturas acumuladas.
+- `App\Services\Sifen\ConstructorDocumento` arma los grupos del documento
+  electrónico (`gTimb`, `gEmis`, `gDatRec`, `gCamItem`, ...) a partir de la
+  factura y lista en `faltantes` los datos que todavía faltan.
+- Estados: pendiente de integración, pendiente de envío, en proceso,
+  aprobada, aprobada con observaciones, rechazada, cancelada y error (se
+  reintenta solo). Anular una factura aprobada envía el evento de
+  cancelación a la SIFEN.
+
 ## Seguridad
 
 - **Valores por defecto seguros para producción:** `APP_ENV=production`,

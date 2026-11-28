@@ -55,4 +55,10 @@ class Factura extends Model
     {
         return $this->hasMany(\App\Models\IvaVenta::class, 'id_factura', 'id_factura');
     }
+
+    /** SIFEN electronic-invoice state (App\Services\Sifen). */
+    public function facturaElectronica()
+    {
+        return $this->hasOne(\App\Models\FacturaElectronica::class, 'id_factura', 'id_factura');
+    }
 }

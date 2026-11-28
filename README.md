@@ -179,6 +179,30 @@ matrix (read / create / edit / delete), managed from
   new views only need the usual AdminLTE/Bootstrap 3 classes. Avoid inline
   colours: they break the consistent look.
 
+## Electronic invoicing (SIFEN)
+
+The system is prepared for SIFEN (SET Paraguay's electronic invoicing). An
+invoice is **always** created and valid in ZEUS; its electronic version is
+tracked in the `factura_electronica` table and sent in the background (queue
+worker), so a SIFEN outage never blocks a sale.
+
+- **Today there is no integration** (`SIFEN_DRIVER=pendiente`): every invoice
+  shows **"Pendiente de integración con la SIFEN"** in the list, in its detail
+  page and in the message after creating it.
+- **To integrate:** write a class implementing
+  `App\Services\Sifen\Contracts\ClienteSifen` (direct SET web services or a
+  third-party API), register it under `drivers` in `config/sifen.php`, fill
+  the `SIFEN_*` variables in `.env` (RUC, certificate, CSC, ...), set
+  `SIFEN_DRIVER` to its key and run
+  `docker compose exec app php artisan sifen:enviar-pendientes` to send the
+  backlog.
+- `App\Services\Sifen\ConstructorDocumento` maps an invoice to the SIFEN
+  document groups (`gTimb`, `gEmis`, `gDatRec`, `gCamItem`, ...) and lists
+  the data still missing in `faltantes`.
+- States: pending integration, pending send, in process, approved, approved
+  with observations, rejected, cancelled, error (retried automatically).
+  Voiding an approved invoice sends the SIFEN cancellation event.
+
 ## Security
 
 - **Defaults are production-safe:** `APP_ENV=production`, `APP_DEBUG=false`

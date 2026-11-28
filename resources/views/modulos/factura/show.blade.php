@@ -36,6 +36,32 @@
     </div>
 </div>
 
+@php
+    $fe = $factura->facturaElectronica;
+    $estadoSifen = $fe?->estado ?? \App\Services\Sifen\EstadoSifen::PendienteIntegracion;
+@endphp
+<div class="box box-default">
+    <div class="box-header"><i class="fa fa-bolt"></i><h3 class="box-title">Factura electrónica (SIFEN)</h3></div>
+    <div class="box-body">
+        @if ($estadoSifen === \App\Services\Sifen\EstadoSifen::PendienteIntegracion)
+            <div class="alert alert-warning" style="margin-bottom:14px">
+                <i class="fa fa-clock-o"></i>
+                <strong>Pendiente de integración con la SIFEN.</strong>
+                La factura es válida en el sistema y se enviará automáticamente a la SIFEN cuando se configure la integración.
+            </div>
+        @endif
+        <dl class="dl-horizontal" style="margin-bottom:0">
+            <dt>Estado</dt><dd>@include('modulos.factura._sifen_estado')</dd>
+            <dt>CDC</dt><dd>{{ $fe?->cdc ?? '—' }}</dd>
+            <dt>Detalle</dt><dd>{{ $fe?->mensaje ?? '—' }}</dd>
+            <dt>Último envío</dt><dd>{{ $fe?->enviado_at?->format('d/m/Y H:i') ?? '—' }}</dd>
+            @if (($fe?->intentos ?? 0) > 0)
+                <dt>Intentos</dt><dd>{{ $fe->intentos }}</dd>
+            @endif
+        </dl>
+    </div>
+</div>
+
 <div class="box box-info">
     <div class="box-header"><i class="fa fa-list"></i><h3 class="box-title">Detalle</h3></div>
     <div class="box-body no-padding">

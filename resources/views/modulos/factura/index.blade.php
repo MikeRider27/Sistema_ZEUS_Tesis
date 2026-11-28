@@ -41,6 +41,7 @@
                         <th class="text-right">Monto</th>
                         <th>Sucursal</th>
                         <th>Estado</th>
+                        <th>SIFEN</th>
                         <th class="text-right">Acciones</th>
                     </tr>
                 </thead>
@@ -57,6 +58,7 @@
                         <td data-title="Estado">
                             <span class="label label-{{ (int) $factura->id_estado === 0 ? 'danger' : 'success' }}">{{ $factura->estado->est_des ?? '' }}</span>
                         </td>
+                        <td data-title="SIFEN">@include('modulos.factura._sifen_estado')</td>
                         <td data-title="Acciones" class="text-right">
                             <a href="{{ route('factura.show', $factura) }}" class="btn btn-xs btn-default" title="Detalles"><i class="fa fa-list"></i></a>
                             @if ((int) $factura->id_estado !== 0 && $puede->puedeAcceder('factura', 'editar'))
