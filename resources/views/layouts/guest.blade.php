@@ -9,74 +9,94 @@
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/font-awesome-4.4.0/css/font-awesome.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}?v=6">
 </head>
 <body class="zeus-auth">
     <main class="zeus-auth__shell">
         <aside class="zeus-brand" aria-hidden="true">
-            {{-- Decorative storm: branching bolt with a white core and blue glow --}}
+            {{-- Storm sky; the light at the top right is where Zeus throws from --}}
             <svg class="zeus-storm" viewBox="0 0 600 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
                 <defs>
-                    <radialGradient id="zs-sky" cx="82%" cy="40%" r="80%">
-                        <stop offset="0" stop-color="#1d4a6e"/>
-                        <stop offset=".45" stop-color="#0b1d2e"/>
-                        <stop offset="1" stop-color="#03060a"/>
+                    <radialGradient id="zs-sky" cx="78%" cy="45%" r="80%">
+                        <stop offset="0" stop-color="#173f60"/>
+                        <stop offset=".45" stop-color="#0a1b2b"/>
+                        <stop offset="1" stop-color="#020407"/>
                     </radialGradient>
-                    <radialGradient id="zs-flash" cx="80%" cy="48%" r="55%">
-                        <stop offset="0" stop-color="#d6f0ff" stop-opacity=".6"/>
-                        <stop offset=".35" stop-color="#3c8dbc" stop-opacity=".22"/>
-                        <stop offset="1" stop-color="#3c8dbc" stop-opacity="0"/>
-                    </radialGradient>
-                    <radialGradient id="zs-impact" cx="50%" cy="50%" r="50%">
-                        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
-                        <stop offset=".25" stop-color="#8fd3ff" stop-opacity=".6"/>
+                    <radialGradient id="zs-heaven" cx="100%" cy="0%" r="70%">
+                        <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+                        <stop offset=".18" stop-color="#9fd8ff" stop-opacity=".35"/>
+                        <stop offset=".5" stop-color="#3c8dbc" stop-opacity=".08"/>
                         <stop offset="1" stop-color="#3c8dbc" stop-opacity="0"/>
                     </radialGradient>
                     <linearGradient id="zs-cloud" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#020407" stop-opacity=".95"/>
-                        <stop offset="1" stop-color="#020407" stop-opacity="0"/>
+                        <stop offset="0" stop-color="#010203" stop-opacity=".9"/>
+                        <stop offset="1" stop-color="#010203" stop-opacity="0"/>
                     </linearGradient>
-                    <filter id="zs-glow-wide" x="-50%" y="-20%" width="200%" height="140%">
-                        <feGaussianBlur stdDeviation="18"/>
-                    </filter>
-                    <filter id="zs-blur-far" x="-50%" y="-20%" width="200%" height="140%">
-                        <feGaussianBlur stdDeviation="2"/>
-                    </filter>
-                    <filter id="zs-glow" x="-50%" y="-20%" width="200%" height="140%">
-                        <feGaussianBlur stdDeviation="3.5"/>
-                    </filter>
-                    <path id="zs-main" d="M430 -20 L398 78 L436 118 L372 232 L414 262 L342 392 L388 420 L302 562 L352 586 L262 742 L304 762 L232 920"/>
-                    <path id="zs-branches" d="M372 232 L330 272 L346 300 L300 352 L312 380 L268 424
-                        M300 352 L262 362 L248 392
-                        M342 392 L410 452 L398 482 L470 540 L458 570 L524 624
-                        M470 540 L512 528 L540 548
-                        M302 562 L250 602 L262 626 L206 672
-                        M436 118 L484 150 L476 176 L526 204
-                        M262 742 L332 792 L320 816 L372 862"/>
                 </defs>
-
                 <rect width="600" height="900" fill="url(#zs-sky)"/>
-                <rect class="zs-flash" width="600" height="900" fill="url(#zs-flash)"/>
-
-                {{-- distant bolt for depth, in the empty band under the logo --}}
-                <g class="zs-far" transform="translate(-150 40) scale(.42)" filter="url(#zs-blur-far)">
-                    <use href="#zs-main" class="zs-layer zs-glow"/>
-                    <use href="#zs-branches" class="zs-layer zs-core zs-thin"/>
-                </g>
-
-                {{-- main strike, kept to the right so it frames the copy instead of crossing it --}}
-                <g class="zs-bolt" transform="translate(130 0)">
-                    <use href="#zs-branches" class="zs-layer zs-halo zs-thin" filter="url(#zs-glow-wide)"/>
-                    <use href="#zs-main" class="zs-layer zs-halo" filter="url(#zs-glow-wide)"/>
-                    <use href="#zs-branches" class="zs-layer zs-glow zs-thin" filter="url(#zs-glow)"/>
-                    <use href="#zs-main" class="zs-layer zs-glow" filter="url(#zs-glow)"/>
-                    <use href="#zs-branches" class="zs-layer zs-core zs-thin"/>
-                    <use href="#zs-main" class="zs-layer zs-core"/>
-                    <ellipse class="zs-impact" cx="232" cy="905" rx="170" ry="70" fill="url(#zs-impact)"/>
-                </g>
-
-                <rect width="600" height="260" fill="url(#zs-cloud)"/>
+                <rect class="zs-heaven" width="600" height="900" fill="url(#zs-heaven)"/>
+                <rect width="600" height="220" fill="url(#zs-cloud)"/>
             </svg>
+
+            {{-- Impact flash that fills the panel when the bolt lands --}}
+            <div class="zb-flash"></div>
+
+            {{-- Zeus's thunderbolt: extruded 3D bolt thrown in with CSS perspective --}}
+            <div class="zb-stage">
+                <div class="zb-trail"></div>
+                <div class="zb-throw">
+                    <div class="zb-float">
+                        <div class="zb-ring"></div>
+                        <svg class="zb-bolt" viewBox="-40 -40 300 500" focusable="false">
+                            <defs>
+                                <polygon id="zb-shape" points="118,0 28,214 92,214 52,420 178,170 112,170 160,0"/>
+                                <linearGradient id="zb-face" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#ffffff"/>
+                                    <stop offset=".32" stop-color="#e3f5ff"/>
+                                    <stop offset=".62" stop-color="#86cbf2"/>
+                                    <stop offset="1" stop-color="#2f7aa6"/>
+                                </linearGradient>
+                                <linearGradient id="zb-side" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#2d6f9b"/>
+                                    <stop offset="1" stop-color="#0a1c2e"/>
+                                </linearGradient>
+                                <filter id="zb-glow" x="-60%" y="-30%" width="220%" height="160%">
+                                    <feGaussianBlur stdDeviation="22"/>
+                                </filter>
+                                <filter id="zb-glow-sm" x="-60%" y="-30%" width="220%" height="160%">
+                                    <feGaussianBlur stdDeviation="7"/>
+                                </filter>
+                                <filter id="zb-soft" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="1.6"/>
+                                </filter>
+                                <filter id="zb-arc-glow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="2.5"/>
+                                </filter>
+                            </defs>
+
+                            {{-- aura --}}
+                            <use href="#zb-shape" class="zb-aura" filter="url(#zb-glow)"/>
+                            <use href="#zb-shape" class="zb-aura zb-aura--inner" filter="url(#zb-glow-sm)"/>
+
+                            {{-- extrusion: the same outline stacked back-to-front gives the bolt its depth --}}
+                            <g class="zb-extrude" fill="url(#zb-side)">
+                                @for ($i = 18; $i >= 1; $i--)
+                                    <use href="#zb-shape" transform="translate({{ $i * 1.15 }} {{ $i * 0.85 }})"/>
+                                @endfor
+                            </g>
+
+                            {{-- lit front face, bevel and specular highlight --}}
+                            <use href="#zb-shape" fill="url(#zb-face)"/>
+                            <use href="#zb-shape" class="zb-bevel"/>
+                            <polygon class="zb-spec" points="121,12 42,200 54,200 127,26" filter="url(#zb-soft)"/>
+                            <polygon class="zb-spec zb-spec--low" points="98,222 66,386 74,384 104,226" filter="url(#zb-soft)"/>
+
+                            {{-- live electric arcs, drawn by the script below --}}
+                            <g class="zb-arcs"></g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
 
             <div class="zeus-brand__inner">
                 <div class="zeus-brand__logo">
@@ -96,7 +116,7 @@
                     <li><i class="fa fa-shield"></i><span>Permisos por grupo de usuario</span></li>
                 </ul>
 
-                <p class="zeus-brand__foot">&copy; {{ date('Y') }} Sistema ZEUS</p>
+                <p class="zeus-brand__foot">&copy; {{ date('Y') }} Sistema ZEUS · Todos los derechos reservados MikeRider27</p>
             </div>
         </aside>
 
@@ -107,6 +127,50 @@
         </section>
     </main>
 
+    <script>
+    // Electric arcs crackling off the thunderbolt's edges.
+    (function () {
+        var g = document.querySelector('.zb-arcs');
+        if (!g || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+
+        var NS = 'http://www.w3.org/2000/svg';
+        var pts = [[118,0],[28,214],[92,214],[52,420],[178,170],[112,170],[160,0]];
+        var cx = 103, cy = 170;
+
+        function arc() {
+            var i = Math.floor(Math.random() * pts.length), a = pts[i], b = pts[(i + 1) % pts.length];
+            var t = Math.random(), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t;
+            var dx = x - cx, dy = y - cy, len = Math.sqrt(dx * dx + dy * dy) || 1;
+            var reach = 28 + Math.random() * 55, steps = 4 + Math.floor(Math.random() * 3);
+            var d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+            for (var s = 1; s <= steps; s++) {
+                var k = reach * s / steps;
+                d += ' L' + (x + dx / len * k + (Math.random() - .5) * 22).toFixed(1) +
+                     ' ' + (y + dy / len * k + (Math.random() - .5) * 22).toFixed(1);
+            }
+            return d;
+        }
+
+        function draw() {
+            g.textContent = '';
+            var n = 2 + Math.floor(Math.random() * 4);
+            for (var j = 0; j < n; j++) {
+                var d = arc();
+                ['zb-arc zb-arc--glow', 'zb-arc'].forEach(function (cls) {
+                    var p = document.createElementNS(NS, 'path');
+                    p.setAttribute('d', d);
+                    p.setAttribute('class', cls);
+                    if (cls.indexOf('glow') > -1) p.setAttribute('filter', 'url(#zb-arc-glow)');
+                    g.appendChild(p);
+                });
+            }
+            setTimeout(draw, 70 + Math.random() * 160);
+        }
+
+        // start crackling once the bolt has landed
+        setTimeout(draw, 1100);
+    })();
+    </script>
     @stack('scripts')
 </body>
 </html>

@@ -165,7 +165,7 @@
 
     <footer class="main-footer">
         <div class="pull-right hidden-xs">Versión 2.0</div>
-        <strong>Sistema ZEUS</strong> &copy; {{ date('Y') }}
+        <strong>Sistema ZEUS</strong> &copy; {{ date('Y') }} · Todos los derechos reservados MikeRider27
     </footer>
 </div>
 

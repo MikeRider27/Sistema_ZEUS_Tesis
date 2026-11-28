@@ -56,58 +56,178 @@ body.zeus-auth {
     pointer-events: none;
 }
 
-.zs-layer {
+.zs-heaven { animation: zs-heaven 6s ease-in-out 1.2s infinite; }
+
+@keyframes zs-heaven {
+    0%, 100% { opacity: .75; }
+    50%      { opacity: 1; }
+}
+
+/* ---------- Zeus's thunderbolt (3D) ---------- */
+
+.zb-stage {
+    position: absolute;
+    top: 6%;
+    right: 2%;
+    width: 300px;
+    height: 510px;
+    perspective: 1100px;
+    pointer-events: none;
+}
+
+.zb-throw,
+.zb-float {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+}
+
+/* thrown from the top right (towards the light), comes at the viewer, lands */
+.zb-throw {
+    animation: zb-throw 1.15s cubic-bezier(.18, .82, .25, 1) .2s both;
+}
+
+@keyframes zb-throw {
+    0%   { opacity: 0; filter: blur(8px); transform: translate3d(340px, -700px, -900px) rotateZ(-38deg) rotateY(70deg) scale(.45); }
+    12%  { opacity: 1; }
+    62%  { filter: blur(0); transform: translate3d(-14px, 24px, 120px) rotateZ(5deg) rotateY(-24deg) scale(1.12); }
+    78%  { transform: translate3d(6px, -8px, 0) rotateZ(-2deg) rotateY(-8deg) scale(.97); }
+    100% { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0) rotateZ(0) rotateY(-14deg) scale(1); }
+}
+
+/* after landing it hovers and slowly turns, showing its depth */
+.zb-float { animation: zb-float 6s ease-in-out 1.35s infinite; }
+
+@keyframes zb-float {
+    0%, 100% { transform: translateY(0) rotateY(0) rotateX(0); }
+    50%      { transform: translateY(-12px) rotateY(16deg) rotateX(4deg); }
+}
+
+.zb-bolt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* electric aura (CSS drop-shadow follows the bolt's silhouette) */
+    filter:
+        drop-shadow(0 0 10px rgba(166, 220, 255, .9))
+        drop-shadow(0 0 34px rgba(60, 141, 188, .85))
+        drop-shadow(0 0 80px rgba(60, 141, 188, .55));
+    animation: zb-charge 6s ease-in-out 1.35s infinite;
+}
+
+/* the aura swells with each power surge */
+@keyframes zb-charge {
+    0%, 100%, 46% {
+        filter: drop-shadow(0 0 10px rgba(166, 220, 255, .9)) drop-shadow(0 0 34px rgba(60, 141, 188, .85)) drop-shadow(0 0 80px rgba(60, 141, 188, .55));
+    }
+    50%, 55% {
+        filter: drop-shadow(0 0 16px rgba(220, 242, 255, 1)) drop-shadow(0 0 50px rgba(108, 192, 240, 1)) drop-shadow(0 0 120px rgba(60, 141, 188, .8));
+    }
+}
+
+.zb-aura { fill: #3c8dbc; opacity: .9; animation: zb-surge 6s ease-in-out 1.35s infinite; }
+.zb-aura--inner { fill: #a6dcff; opacity: .55; }
+
+/* power surge every few seconds */
+@keyframes zb-surge {
+    0%, 100% { opacity: .8; }
+    46%      { opacity: .8; }
+    50%      { opacity: 1; }
+    52%      { opacity: .6; }
+    55%      { opacity: 1; }
+}
+
+.zb-bevel {
     fill: none;
+    stroke: rgba(255, 255, 255, .9);
+    stroke-width: 2.2px;
+    stroke-linejoin: miter;
+}
+
+.zb-spec { fill: #fff; opacity: .85; }
+.zb-spec--low { opacity: .55; }
+
+.zb-arc {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6px;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
-/* main channel vs. thinner branches, three layers each: halo, glow, white core */
-.zs-halo { stroke: #4aa3d8; stroke-width: 34px; opacity: .85; }
-.zs-glow { stroke: #a6dcff; stroke-width: 10px; opacity: 1; }
-.zs-core { stroke: #ffffff; stroke-width: 3.4px; }
-.zs-halo.zs-thin { stroke-width: 16px; opacity: .55; }
-.zs-glow.zs-thin { stroke-width: 5px; opacity: .8; }
-.zs-core.zs-thin { stroke-width: 1.6px; opacity: .95; }
+.zb-arc--glow { stroke: #6cc0f0; stroke-width: 6px; opacity: .9; }
 
-.zs-far { opacity: .28; }
-
-.zs-bolt {
-    animation: zs-strike 7s infinite;
-    transform-origin: 70% 0;
+/* streak left behind while the bolt flies in */
+.zb-trail {
+    position: absolute;
+    top: -30%;
+    left: 40%;
+    width: 16px;
+    height: 120%;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(166, 220, 255, 0) 0%, rgba(166, 220, 255, .85) 70%, #fff 100%);
+    filter: blur(6px);
+    transform: rotate(32deg);
+    transform-origin: bottom center;
+    opacity: 0;
+    animation: zb-trail .9s ease-out .25s both;
 }
 
-.zs-flash {
-    opacity: .5;
-    animation: zs-flash 7s infinite;
+@keyframes zb-trail {
+    0%   { opacity: 0; transform: rotate(32deg) scaleY(.2); }
+    40%  { opacity: 1; }
+    100% { opacity: 0; transform: rotate(32deg) scaleY(1.1); }
 }
 
-/* a quick double strike every few seconds, dim glow in between */
-@keyframes zs-strike {
-    0%, 100% { opacity: .78; }
-    58%      { opacity: .78; }
-    60%      { opacity: 1; }
-    61%      { opacity: .35; }
-    63%      { opacity: 1; }
-    68%      { opacity: .85; }
+/* shockwave ring on impact */
+.zb-ring {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: 160px;
+    height: 160px;
+    margin: -80px 0 0 -80px;
+    border: 3px solid rgba(190, 232, 255, .9);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(108, 192, 240, .8), inset 0 0 30px rgba(108, 192, 240, .6);
+    opacity: 0;
+    transform: scale(.2);
+    animation: zb-ring .9s ease-out .9s both;
 }
 
-@keyframes zs-flash {
-    0%, 100% { opacity: .45; }
-    58%      { opacity: .45; }
-    60%      { opacity: 1; }
-    61%      { opacity: .3; }
-    63%      { opacity: .95; }
-    70%      { opacity: .5; }
+@keyframes zb-ring {
+    0%   { opacity: 1; transform: scale(.2); }
+    100% { opacity: 0; transform: scale(3.4); }
 }
 
-/* dark scrim on the left so the copy stays readable over the bolt */
+.zb-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 80% 45%, rgba(255, 255, 255, .95) 0%, rgba(166, 220, 255, .55) 25%, rgba(60, 141, 188, 0) 65%);
+    opacity: 0;
+    pointer-events: none;
+    animation: zb-flash .7s ease-out .85s both;
+}
+
+@keyframes zb-flash {
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* dark scrim on the left so the copy stays readable */
 .zeus-brand::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(3, 6, 10, .7) 0%, rgba(3, 6, 10, .35) 40%, rgba(3, 6, 10, 0) 62%);
+    background: linear-gradient(90deg, rgba(2, 4, 7, .7) 0%, rgba(2, 4, 7, .35) 40%, rgba(2, 4, 7, 0) 60%);
     pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+    .zb-stage { width: 210px; height: 360px; top: 12%; right: 1%; }
 }
 
 .zeus-brand__copy h1,
@@ -121,9 +241,14 @@ body.zeus-auth {
     flex-direction: column;
     width: 100%;
     max-width: 560px;
-    margin: 0 auto;
+    margin: 0;
     padding: 56px 56px 40px;
 }
+
+/* keep the copy in the left column, the right side belongs to the bolt */
+.zeus-brand__copy h1 { max-width: 400px; }
+.zeus-brand__copy p,
+.zeus-brand__features { max-width: 380px; }
 
 .zeus-brand__logo,
 .zeus-mobile-logo {
@@ -406,6 +531,13 @@ body.zeus-auth {
 
 .zeus-panel__help i { margin-right: 4px; color: #9aabba; }
 
+.zeus-mobile-foot {
+    display: none;
+    margin: 24px 0 0;
+    font-size: 12px;
+    color: var(--zeus-muted);
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes zeus-rise {
@@ -420,7 +552,10 @@ body.zeus-auth {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .zeus-panel__inner, .zeus-alert, .zs-bolt, .zs-flash { animation: none; }
+    .zeus-panel__inner, .zeus-alert, .zs-heaven, .zb-float, .zb-aura, .zb-bolt { animation: none; }
+    /* show the bolt already landed, skip the throw and its effects */
+    .zb-throw { animation: none; transform: rotateY(-14deg); }
+    .zb-trail, .zb-ring, .zb-flash { display: none; }
     .zeus-submit, .zeus-submit__icon, .zeus-input { transition: none; }
 }
 
@@ -444,5 +579,6 @@ body.zeus-auth {
     }
 
     .zeus-mobile-logo { display: flex; }
+    .zeus-mobile-foot { display: block; }
     .zeus-panel__header h2 { font-size: 24px; }
 }

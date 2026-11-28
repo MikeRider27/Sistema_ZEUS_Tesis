@@ -67,6 +67,9 @@
         <i class="fa fa-info-circle" aria-hidden="true"></i>
         ¿Problemas para ingresar? Contactá al administrador del sistema.
     </p>
+
+    {{-- on mobile the brand panel (and its footer) is hidden --}}
+    <p class="zeus-mobile-foot">&copy; {{ date('Y') }} Sistema ZEUS · Todos los derechos reservados MikeRider27</p>
 @endsection
 
 @push('scripts')
