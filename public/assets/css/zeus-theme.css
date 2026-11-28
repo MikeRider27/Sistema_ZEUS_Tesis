@@ -1,0 +1,1256 @@
+/*
+ * Sistema ZEUS — application theme.
+ *
+ * Loaded after AdminLTE + skin-blue and scoped to body.zeus-app, so every
+ * module view gets the same look without changing its markup.
+ */
+
+:root {
+    --z-primary: #3c8dbc;
+    --z-primary-600: #2f7aa6;
+    --z-primary-50: #eaf4fa;
+    --z-navy: #1f3a52;
+    --z-navy-900: #142739;
+    --z-navy-700: #2a4a66;
+    --z-text: #1f2933;
+    --z-text-2: #3e4c59;
+    --z-muted: #6b7b8c;
+    --z-border: #e1e7ed;
+    --z-border-strong: #cfd8e1;
+    --z-bg: #f3f6f9;
+    --z-surface: #ffffff;
+    --z-success: #1e8e5a;
+    --z-success-50: #e7f6ee;
+    --z-danger: #c0392b;
+    --z-danger-50: #fdecea;
+    --z-warning: #b26a00;
+    --z-warning-50: #fff5e0;
+    --z-info: #2f7aa6;
+    --z-info-50: #eaf4fa;
+    --z-radius: 10px;
+    --z-radius-sm: 7px;
+    --z-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .06);
+    --z-shadow-lg: 0 12px 32px rgba(16, 24, 40, .14);
+    --z-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ================= Base ================= */
+
+body.zeus-app,
+.zeus-app h1, .zeus-app h2, .zeus-app h3, .zeus-app h4, .zeus-app h5, .zeus-app h6,
+.zeus-app .main-header .logo {
+    font-family: var(--zeus-font, var(--z-font));
+}
+
+body.zeus-app {
+    font-size: 14px;
+    color: var(--z-text);
+    -webkit-font-smoothing: antialiased;
+    background: var(--z-navy-900);
+}
+
+.zeus-app .content-wrapper,
+.zeus-app .right-side {
+    background: var(--z-bg);
+}
+
+/* plain links only: never override the text colour of .btn anchors */
+.zeus-app .content a:not(.btn) { color: var(--z-primary-600); }
+.zeus-app .content a:not(.btn):hover { color: var(--z-navy); }
+
+.zeus-app ::selection { background: rgba(60, 141, 188, .2); }
+
+/* ================= Header ================= */
+
+.zeus-app .main-header .logo {
+    background: var(--z-navy-900) !important;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: .2px;
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.zeus-app .main-header .logo:hover { background: var(--z-navy-900) !important; }
+.zeus-app .main-header .logo b { font-weight: 700; }
+
+.zeus-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-right: 6px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #fff;
+    vertical-align: middle;
+    background: linear-gradient(135deg, #5fb0dd 0%, var(--z-primary) 60%, var(--z-primary-600) 100%);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .25);
+}
+
+.zeus-app .main-header .logo .logo-mini .zeus-mark { margin: 0; }
+
+.zeus-app .main-header .navbar {
+    background: var(--z-surface) !important;
+    border-bottom: 1px solid var(--z-border);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+}
+
+.zeus-app .main-header .navbar .sidebar-toggle {
+    color: var(--z-muted);
+}
+
+.zeus-app .main-header .navbar .sidebar-toggle:hover {
+    color: var(--z-navy);
+    background: var(--z-bg);
+}
+
+.zeus-app .main-header .navbar .nav > li > a {
+    color: var(--z-text-2);
+}
+
+.zeus-app .main-header .navbar .nav > li > a:hover,
+.zeus-app .main-header .navbar .nav > .open > a,
+.zeus-app .main-header .navbar .nav > .open > a:focus {
+    background: var(--z-bg) !important;
+    color: var(--z-navy);
+}
+
+.zeus-navbar-branch > span {
+    display: block;
+    padding: 15px 14px;
+    font-size: 13px;
+    color: var(--z-muted);
+}
+
+.zeus-navbar-branch i { margin-right: 4px; }
+
+.zeus-app .navbar-nav > .user-menu > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.zeus-user-name { font-weight: 600; }
+
+/* ================= Avatar ================= */
+
+.zeus-avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: #fff;
+    background: linear-gradient(135deg, #5fb0dd, var(--z-primary-600));
+}
+
+.zeus-avatar--sm { width: 30px; height: 30px; font-size: 12px; }
+.zeus-avatar--lg { width: 48px; height: 48px; font-size: 17px; }
+
+/* ================= User dropdown ================= */
+
+.zeus-app .navbar-nav > .user-menu > .dropdown-menu.zeus-user-dropdown {
+    width: 270px;
+    padding: 0;
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    box-shadow: var(--z-shadow-lg);
+    overflow: hidden;
+}
+
+.zeus-user-dropdown__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(155deg, var(--z-navy), var(--z-navy-900));
+    color: #fff;
+}
+
+.zeus-user-dropdown__head strong { display: block; font-size: 15px; }
+.zeus-user-dropdown__head small { color: rgba(255, 255, 255, .65); }
+
+.zeus-user-dropdown__meta {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--z-text-2);
+    border-bottom: 1px solid var(--z-border);
+}
+
+.zeus-user-dropdown__meta div { padding: 3px 0; }
+.zeus-user-dropdown__meta i { width: 18px; color: var(--z-muted); }
+
+.zeus-user-dropdown__foot { padding: 12px 16px; }
+
+/* ================= Sidebar ================= */
+
+.zeus-app .main-sidebar,
+.zeus-app .left-side,
+.zeus-app .wrapper {
+    background: var(--z-navy-900);
+}
+
+.zeus-app .main-sidebar {
+    background: linear-gradient(180deg, var(--z-navy) 0%, var(--z-navy-900) 100%);
+}
+
+.zeus-app .sidebar .user-panel {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 12px 6px;
+    padding: 12px;
+    border-radius: var(--z-radius);
+    background: rgba(255, 255, 255, .06);
+}
+
+.zeus-app .sidebar .user-panel > .info {
+    position: static;
+    left: auto;
+    padding: 0;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.zeus-app .sidebar .user-panel > .info > p {
+    margin: 0 0 3px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+    font-weight: 600;
+}
+
+.zeus-app .sidebar .user-panel > .info > span {
+    font-size: 12px;
+    color: rgba(255, 255, 255, .6);
+}
+
+.zeus-app .sidebar .user-panel .fa-circle { font-size: 8px; vertical-align: 1px; }
+
+.zeus-app .sidebar-menu > li.header {
+    padding: 16px 20px 8px;
+    background: transparent !important;
+    color: rgba(255, 255, 255, .4) !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.zeus-app .sidebar-menu > li > a {
+    margin: 2px 10px;
+    padding: 10px 12px;
+    border-left: 0 !important;
+    border-radius: var(--z-radius-sm);
+    color: rgba(255, 255, 255, .78) !important;
+    transition: background-color .15s, color .15s;
+}
+
+.zeus-app .sidebar-menu > li > a > .fa {
+    width: 22px;
+    margin-right: 4px;
+    text-align: center;
+    color: rgba(255, 255, 255, .55);
+}
+
+/* long module names: truncate before the chevron (expanded sidebar only,
+   the collapsed one shows the name in a hover flyout) */
+.zeus-app:not(.sidebar-collapse) .sidebar-menu > li > a { padding-right: 30px; }
+
+.zeus-app:not(.sidebar-collapse) .sidebar-menu > li > a > span {
+    display: inline-block;
+    max-width: calc(100% - 30px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+}
+
+.zeus-app .sidebar-menu > li > a > .pull-right { right: 14px; }
+
+.zeus-app .sidebar-menu > li:hover > a {
+    background: rgba(255, 255, 255, .07) !important;
+    color: #fff !important;
+}
+
+.zeus-app .sidebar-menu > li.active > a {
+    background: rgba(60, 141, 188, .22) !important;
+    color: #fff !important;
+}
+
+.zeus-app .sidebar-menu > li.active > a > .fa:first-child { color: #8cc8ea; }
+
+.zeus-app .sidebar-menu > li > .treeview-menu {
+    margin: 2px 10px 6px;
+    padding: 4px 0;
+    border-radius: var(--z-radius-sm);
+    background: rgba(0, 0, 0, .18) !important;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li > a {
+    padding: 7px 12px 7px 20px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .62) !important;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li > a > .fa {
+    width: 16px;
+    font-size: 7px;
+    vertical-align: 2px;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li > a:hover {
+    color: #fff !important;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li.active > a {
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li.active > a > .fa {
+    color: #5fb0dd;
+}
+
+.zeus-app .sidebar-menu .treeview-menu > li.active > a > .fa::before { content: "\f111"; } /* filled dot */
+
+/* collapsed (mini) sidebar */
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar .user-panel {
+    justify-content: center;
+    margin: 10px 4px;
+    padding: 8px 0;
+    background: transparent;
+}
+
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar .user-panel > .info { display: none; }
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar .user-panel .zeus-avatar { width: 34px; height: 34px; font-size: 12px; }
+
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar-menu > li > a {
+    margin: 2px 4px;
+    padding: 10px 0;
+    text-align: center;
+}
+
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > .fa:first-child { margin: 0; }
+
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > a > span:not(.pull-right),
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+    background: var(--z-navy) !important;
+    border-radius: 0 var(--z-radius-sm) var(--z-radius-sm) 0;
+    box-shadow: var(--z-shadow-lg);
+}
+
+.zeus-app.sidebar-mini.sidebar-collapse .sidebar-menu > li:hover > .treeview-menu {
+    margin: 0;
+    border-radius: 0 0 var(--z-radius-sm) 0;
+}
+
+/* ================= Content header & breadcrumb ================= */
+
+.zeus-app .content-header {
+    padding: 22px 24px 0;
+}
+
+.zeus-app .content-header > h1 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    color: var(--z-text);
+}
+
+.zeus-app .content-header > .breadcrumb {
+    top: 24px;
+    right: 24px;
+    padding: 0;
+    font-size: 12.5px;
+    background: transparent;
+}
+
+.zeus-app .content-header > .breadcrumb > li,
+.zeus-app .content-header > .breadcrumb > li > a { color: var(--z-muted); }
+.zeus-app .content-header > .breadcrumb > li > a:hover { color: var(--z-primary-600); }
+.zeus-app .content-header > .breadcrumb > .active { color: var(--z-text-2); font-weight: 600; }
+.zeus-app .content-header > .breadcrumb > li + li::before { content: "\203A"; padding: 0 7px; color: #a3b0bd; }
+
+.zeus-app .content { padding: 18px 24px 28px; }
+
+@media (max-width: 991px) {
+    .zeus-app .content-header > .breadcrumb {
+        position: static;
+        float: none;
+        margin-top: 6px;
+    }
+}
+
+@media (max-width: 767px) {
+    .zeus-app .content-header { padding: 16px 16px 0; }
+    .zeus-app .content { padding: 14px 16px 24px; }
+}
+
+/* ================= Boxes (cards) ================= */
+
+.zeus-app .box {
+    margin-bottom: 22px;
+    border: 1px solid var(--z-border);
+    border-top: 1px solid var(--z-border) !important;
+    border-radius: var(--z-radius);
+    background: var(--z-surface);
+    box-shadow: var(--z-shadow);
+}
+
+.zeus-app .box-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 20px;
+    color: var(--z-text);
+}
+
+/* Bootstrap clearfix pseudo-elements would become flex items and add gaps */
+.zeus-app .box-header::before,
+.zeus-app .box-header::after { display: none; }
+
+.zeus-app .box-header.with-border,
+.zeus-app .box-header {
+    border-bottom: 1px solid var(--z-border);
+}
+
+.zeus-app .box-header > .ion,
+.zeus-app .box-header > .fa,
+.zeus-app .box-header > .glyphicon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    border-radius: 9px;
+    font-size: 17px;
+    color: var(--z-primary-600);
+    background: var(--z-primary-50);
+}
+
+.zeus-app .box-header .box-title {
+    flex: 1 1 auto;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--z-text);
+}
+
+/* the "+" add button at the right of each listing header */
+.zeus-app .box-header > .pull-right,
+.zeus-app .box-header > .box-tools {
+    float: none !important;
+    position: static;
+    margin-left: auto;
+}
+
+.zeus-app .box-header > a.btn-primary.pull-right > .ion-plus::after,
+.zeus-app .box-header > a.btn-primary.pull-right > .fa-plus::after {
+    content: "  Nuevo";
+    font-family: var(--z-font);
+    font-weight: 600;
+    white-space: pre;
+}
+
+/* "back to list" button at the right of create/edit headers */
+.zeus-app .box-header a.btn > .fa-arrow-left::after {
+    content: "  Volver";
+    font-family: var(--z-font);
+    font-weight: 600;
+    white-space: pre;
+}
+
+.zeus-app .box-header a.btn-primary:has(> .fa-arrow-left) {
+    border-color: var(--z-border-strong);
+    background: #fff;
+    color: var(--z-text-2);
+}
+
+.zeus-app .box-header a.btn-primary:has(> .fa-arrow-left):hover {
+    background: var(--z-bg);
+    color: var(--z-text);
+}
+
+.zeus-app .box-body { padding: 18px 20px; }
+.zeus-app .box-body.no-padding { padding: 0; }
+
+.zeus-app .box-footer {
+    padding: 14px 20px;
+    border-top: 1px solid var(--z-border);
+    border-radius: 0 0 var(--z-radius) var(--z-radius);
+    background: #fafbfc;
+}
+
+.zeus-app .box-footer::after { content: ""; display: table; clear: both; }
+
+/* ================= Buttons ================= */
+
+.zeus-app .btn {
+    border-radius: var(--z-radius-sm);
+    font-weight: 600;
+    transition: background-color .15s, border-color .15s, box-shadow .15s, color .15s;
+}
+
+.zeus-app .btn.btn-flat { border-radius: var(--z-radius-sm); }
+
+.zeus-app .btn:focus,
+.zeus-app .btn:active:focus {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(60, 141, 188, .3);
+}
+
+.zeus-app .btn-primary {
+    border-color: var(--z-primary-600);
+    background: var(--z-primary-600);
+}
+
+.zeus-app .btn-primary:hover,
+.zeus-app .btn-primary:active,
+.zeus-app .btn-primary:focus {
+    border-color: #276a92;
+    background: #276a92;
+}
+
+.zeus-app .btn-default {
+    border-color: var(--z-border-strong);
+    background: #fff;
+    color: var(--z-text-2);
+}
+
+.zeus-app .btn-default:hover { background: var(--z-bg); color: var(--z-text); }
+
+.zeus-app .btn-success { border-color: var(--z-success); background: var(--z-success); }
+.zeus-app .btn-success:hover { border-color: #187349; background: #187349; }
+
+.zeus-app .btn-danger { border-color: var(--z-danger); background: var(--z-danger); }
+.zeus-app .btn-danger:hover { border-color: #a5301f; background: #a5301f; }
+
+.zeus-app .btn-warning { border-color: #d08700; background: #d08700; }
+.zeus-app .btn-info { border-color: #2a91c2; background: #2a91c2; }
+
+/* row action buttons (edit / delete / void) become soft icon buttons */
+.zeus-app .table .btn-xs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-width: 1px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.zeus-app .table .btn-xs.btn-primary { border-color: transparent; background: var(--z-primary-50); color: var(--z-primary-600); }
+.zeus-app .table .btn-xs.btn-primary:hover { background: var(--z-primary-600); color: #fff; }
+.zeus-app .table .btn-xs.btn-danger { border-color: transparent; background: var(--z-danger-50); color: var(--z-danger); }
+.zeus-app .table .btn-xs.btn-danger:hover { background: var(--z-danger); color: #fff; }
+.zeus-app .table .btn-xs.btn-success { border-color: transparent; background: var(--z-success-50); color: var(--z-success); }
+.zeus-app .table .btn-xs.btn-success:hover { background: var(--z-success); color: #fff; }
+.zeus-app .table .btn-xs.btn-default { border-color: transparent; background: var(--z-bg); }
+.zeus-app .table .btn-xs.btn-info,
+.zeus-app .table .btn-xs.btn-warning { border-color: transparent; background: var(--z-warning-50); color: var(--z-warning); }
+.zeus-app .table .btn-xs.btn-info:hover,
+.zeus-app .table .btn-xs.btn-warning:hover { background: var(--z-warning); color: #fff; }
+
+.zeus-app .table td form { display: inline-block; margin: 0; }
+.zeus-app .table td .btn + .btn,
+.zeus-app .table td .btn + form,
+.zeus-app .table td form + .btn,
+.zeus-app .table td form + form { margin-left: 4px; }
+
+/* ================= Forms ================= */
+
+.zeus-app .form-control {
+    height: 38px;
+    border: 1.5px solid var(--z-border-strong);
+    border-radius: var(--z-radius-sm);
+    box-shadow: none;
+    color: var(--z-text);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.zeus-app .input-sm,
+.zeus-app .form-control.input-sm { height: 32px; border-radius: 6px; }
+
+.zeus-app textarea.form-control { height: auto; min-height: 80px; }
+
+.zeus-app .form-control:hover { border-color: #b7c4d1; }
+
+.zeus-app .form-control:focus {
+    border-color: var(--z-primary);
+    box-shadow: 0 0 0 3px rgba(60, 141, 188, .15);
+}
+
+.zeus-app .form-control[readonly],
+.zeus-app .form-control[disabled] {
+    background: #f5f7f9;
+    color: var(--z-text-2);
+}
+
+.zeus-app .control-label,
+.zeus-app label {
+    font-weight: 600;
+    color: var(--z-text-2);
+}
+
+.zeus-app .form-horizontal .control-label { padding-top: 9px; }
+
+.zeus-app .has-error .form-control { border-color: var(--z-danger); }
+.zeus-app .help-block { font-size: 12.5px; }
+
+/* search bars above listings: flex so the optional status select never overflows */
+.zeus-app .custom-search-form {
+    display: flex;
+    width: 100% !important;
+}
+
+.zeus-app .custom-search-form > .form-control {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+}
+
+.zeus-app .custom-search-form > .input-group-btn {
+    display: flex;
+    width: auto;
+}
+
+.zeus-app .custom-search-form > .input-group-btn > select.form-control { max-width: 240px; }
+
+@media (max-width: 767px) {
+    .zeus-app .custom-search-form > .input-group-btn > select.form-control { max-width: 118px; }
+    .zeus-app .box-body > form[style*="margin"],
+    .zeus-app .box-body .col-md-12 > form[style*="margin"] { margin: 14px 12px !important; }
+}
+
+.zeus-app .custom-search-form .form-control,
+.zeus-app .input-group .form-control:first-child {
+    border-radius: var(--z-radius-sm) 0 0 var(--z-radius-sm);
+}
+
+.zeus-app .input-group-btn:last-child > .btn,
+.zeus-app .input-group-btn:last-child > .btn-flat {
+    height: 38px;
+    border-radius: 0 var(--z-radius-sm) var(--z-radius-sm) 0;
+}
+
+.zeus-app .input-group-btn > select.form-control {
+    width: auto;
+    border-left-width: 0;
+    border-radius: 0 !important;
+}
+
+.zeus-app .input-group-addon {
+    border: 1.5px solid var(--z-border-strong);
+    border-radius: var(--z-radius-sm);
+    background: var(--z-bg);
+    color: var(--z-muted);
+}
+
+.zeus-app input[type="checkbox"],
+.zeus-app input[type="radio"] { accent-color: var(--z-primary); }
+
+/* ================= Tables ================= */
+
+.zeus-app .table { margin-bottom: 0; }
+
+.zeus-app .table-bordered,
+.zeus-app .table-bordered > thead > tr > th,
+.zeus-app .table-bordered > tbody > tr > td,
+.zeus-app .table-bordered > tfoot > tr > td,
+.zeus-app .table-bordered > tfoot > tr > th {
+    border-color: var(--z-border);
+}
+
+.zeus-app .table-bordered { border-left: 0; border-right: 0; }
+.zeus-app .table-bordered > thead > tr > th,
+.zeus-app .table-bordered > tbody > tr > td,
+.zeus-app .table-bordered > tfoot > tr > * {
+    border-left: 0;
+    border-right: 0;
+}
+
+.zeus-app .table > thead > tr > th {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--z-border) !important;
+    background: #f7f9fb;
+    color: var(--z-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.zeus-app .table > tbody > tr > td,
+.zeus-app .table > tfoot > tr > td,
+.zeus-app .table > tfoot > tr > th {
+    padding: 11px 14px;
+    vertical-align: middle;
+}
+
+.zeus-app .table-condensed > tbody > tr > td { padding: 9px 14px; }
+
+.zeus-app .table-striped > tbody > tr:nth-of-type(odd) { background: transparent; }
+.zeus-app .table > tbody > tr { transition: background-color .1s; }
+.zeus-app .table-hover > tbody > tr:hover,
+.zeus-app .table-striped > tbody > tr:hover { background: #f5f9fc; }
+
+.zeus-app .table > tfoot > tr > * {
+    background: #f7f9fb;
+    font-weight: 700;
+}
+
+.zeus-app .table-responsive { border: 0; }
+
+/* listing tables live in .box-body.no-padding: keep them edge to edge */
+.zeus-app .box-body.no-padding .table > thead > tr > th:first-child,
+.zeus-app .box-body.no-padding .table > tbody > tr > td:first-child { padding-left: 20px; }
+.zeus-app .box-body.no-padding .table > thead > tr > th:last-child,
+.zeus-app .box-body.no-padding .table > tbody > tr > td:last-child { padding-right: 20px; }
+
+/* mobile "card" tables used by the listings (#no-more-tables) */
+@media (max-width: 767px) {
+    .zeus-app #no-more-tables table,
+    .zeus-app #no-more-tables thead,
+    .zeus-app #no-more-tables tbody,
+    .zeus-app #no-more-tables th,
+    .zeus-app #no-more-tables td,
+    .zeus-app #no-more-tables tr { display: block; }
+
+    .zeus-app #no-more-tables thead tr { position: absolute; top: -9999px; left: -9999px; }
+
+    .zeus-app #no-more-tables tr {
+        margin: 0 12px 12px;
+        border: 1px solid var(--z-border);
+        border-radius: var(--z-radius);
+        background: #fff;
+    }
+
+    .zeus-app #no-more-tables td {
+        position: relative;
+        min-height: 38px;
+        padding: 9px 14px 9px 44% !important;
+        border: 0 !important;
+        border-bottom: 1px solid #f0f3f6 !important;
+        text-align: left !important;
+        white-space: normal;
+    }
+
+    .zeus-app #no-more-tables td:last-child { border-bottom: 0 !important; }
+
+    .zeus-app #no-more-tables td::before {
+        content: attr(data-title);
+        position: absolute;
+        top: 10px;
+        left: 14px;
+        width: 40%;
+        padding-right: 10px;
+        color: var(--z-muted);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: .4px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .zeus-app #no-more-tables table { border: 0; }
+    .zeus-app #no-more-tables tbody { padding-top: 12px; }
+}
+
+/* ================= Labels / badges ================= */
+
+.zeus-app .label {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    line-height: 1.2;
+}
+
+.zeus-app .label-primary { background: var(--z-primary-50) !important; color: var(--z-primary-600) !important; }
+.zeus-app .label-success { background: var(--z-success-50) !important; color: var(--z-success) !important; }
+.zeus-app .label-danger  { background: var(--z-danger-50) !important;  color: var(--z-danger) !important; }
+.zeus-app .label-warning { background: var(--z-warning-50) !important; color: var(--z-warning) !important; }
+.zeus-app .label-info    { background: var(--z-info-50) !important;    color: var(--z-info) !important; }
+.zeus-app .label-default { background: #eef1f4 !important; color: var(--z-text-2) !important; }
+
+.zeus-app .label::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 1px;
+}
+
+.zeus-app .badge { border-radius: 999px; font-weight: 700; }
+
+/* ================= Alerts ================= */
+
+.zeus-app .alert {
+    position: relative;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    border-radius: var(--z-radius-sm);
+    font-size: 14px;
+}
+
+.zeus-app .alert.flat { border-radius: var(--z-radius-sm); }
+
+.zeus-app .alert > .fa,
+.zeus-app .alert > .glyphicon { margin-right: 6px; }
+
+.zeus-app .alert ul { margin: 6px 0 0; padding-left: 20px; }
+
+.zeus-app .alert-success { border-color: #b7e2cb; border-left-color: var(--z-success); background: var(--z-success-50) !important; color: #145c3b !important; }
+.zeus-app .alert-danger,
+.zeus-app .alert-error   { border-color: #f3c3bd; border-left-color: var(--z-danger);  background: var(--z-danger-50) !important;  color: #8e2a1f !important; }
+.zeus-app .alert-warning { border-color: #f1d9a6; border-left-color: #d08700;          background: var(--z-warning-50) !important; color: #7a4a00 !important; }
+.zeus-app .alert-info    { border-color: #c6e0ef; border-left-color: var(--z-primary); background: var(--z-info-50) !important;    color: #1f5878 !important; }
+
+.zeus-app .alert .close { opacity: .45; color: inherit; text-shadow: none; }
+.zeus-app .alert .close:hover { opacity: .8; }
+
+/* "No se han registrado …" empty states inside listings */
+.zeus-app .box-body > .alert-info.flat,
+.zeus-app .box-body .col-md-12 > .alert-info.flat {
+    margin: 28px 20px !important;
+    padding: 28px 20px;
+    border: 1.5px dashed var(--z-border-strong);
+    border-radius: var(--z-radius);
+    background: #fafbfc !important;
+    color: var(--z-muted) !important;
+    text-align: center;
+}
+
+.zeus-app .box-body > .alert-info.flat > .glyphicon,
+.zeus-app .box-body .col-md-12 > .alert-info.flat > .glyphicon {
+    display: block;
+    margin: 0 auto 8px;
+    font-size: 26px;
+    color: #b3c0cc;
+}
+
+/* ================= Modals ================= */
+
+.zeus-app .modal-backdrop.in { opacity: .45; background: var(--z-navy-900); }
+
+.zeus-app .modal-content {
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(16, 24, 40, .25);
+    overflow: hidden;
+}
+
+.zeus-app .modal-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--z-border);
+}
+
+.zeus-app .modal-title { font-size: 17px; color: var(--z-text); }
+
+.zeus-app .modal-header .close {
+    margin-top: 0;
+    font-size: 24px;
+    opacity: .4;
+}
+
+.zeus-app .modal-content > form > .box-body,
+.zeus-app .modal-body { padding: 22px; }
+
+.zeus-app .modal-content > form > .box-footer,
+.zeus-app .modal-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--z-border);
+    border-radius: 0;
+    background: #fafbfc;
+}
+
+.zeus-app .modal.fade .modal-dialog { transform: translateY(16px) scale(.98); transition: transform .2s ease-out; }
+.zeus-app .modal.in .modal-dialog { transform: none; }
+
+/* ================= Pagination ================= */
+
+.zeus-app .pagination { margin: 4px 0; }
+
+.zeus-app .pagination > li > a,
+.zeus-app .pagination > li > span {
+    min-width: 36px;
+    margin: 0 2px;
+    padding: 7px 11px;
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius-sm) !important;
+    color: var(--z-text-2);
+    text-align: center;
+}
+
+.zeus-app .pagination > li > a:hover { background: var(--z-bg); color: var(--z-navy); }
+
+.zeus-app .pagination > .active > a,
+.zeus-app .pagination > .active > span,
+.zeus-app .pagination > .active > a:hover,
+.zeus-app .pagination > .active > span:hover {
+    border-color: var(--z-primary-600);
+    background: var(--z-primary-600);
+    color: #fff;
+}
+
+.zeus-app .pagination > .disabled > span { color: #b3c0cc; background: #fff; }
+
+/* ================= Info boxes (reports) ================= */
+
+.zeus-app .info-box {
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    padding: 16px;
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    background: var(--z-surface);
+    box-shadow: var(--z-shadow);
+}
+
+.zeus-app .info-box-icon {
+    flex: 0 0 52px;
+    float: none;
+    width: 52px;
+    height: 52px;
+    line-height: 52px;
+    border-radius: 12px;
+    font-size: 24px;
+}
+
+.zeus-app .info-box-content { margin-left: 0; padding: 0 0 0 16px; }
+
+.zeus-app .info-box-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--z-muted);
+}
+
+.zeus-app .info-box-number {
+    margin-top: 2px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--z-text);
+}
+
+/* soften AdminLTE's saturated widget colours */
+.zeus-app .info-box-icon.bg-aqua,   .zeus-app .small-box.bg-aqua   { background: #e6f1f8 !important; color: #2f7aa6 !important; }
+.zeus-app .info-box-icon.bg-yellow, .zeus-app .small-box.bg-yellow { background: #fff3dc !important; color: #b26a00 !important; }
+.zeus-app .info-box-icon.bg-green,  .zeus-app .small-box.bg-green  { background: #e7f6ee !important; color: #1e8e5a !important; }
+.zeus-app .info-box-icon.bg-red,    .zeus-app .small-box.bg-red    { background: #fdecea !important; color: #c0392b !important; }
+
+.zeus-app .small-box {
+    border-radius: var(--z-radius);
+    box-shadow: var(--z-shadow);
+}
+
+.zeus-app .small-box .icon { color: currentColor; opacity: .15; }
+.zeus-app .small-box > .small-box-footer { background: rgba(0, 0, 0, .04); color: inherit; }
+
+/* section titles inside boxes (e.g. "Detalle del pedido") */
+.zeus-app .box-body h3,
+.zeus-app .box-body h4 {
+    font-weight: 700;
+    color: var(--z-text);
+}
+
+.zeus-app .box-body h3 { font-size: 17px; }
+.zeus-app .box-body hr { border-top-color: var(--z-border); }
+
+/* ================= Tabs, wells, list groups ================= */
+
+.zeus-app .nav-tabs-custom {
+    border-radius: var(--z-radius);
+    box-shadow: var(--z-shadow);
+    border: 1px solid var(--z-border);
+}
+
+.zeus-app .nav-tabs-custom > .nav-tabs > li.active { border-top-color: var(--z-primary); }
+
+.zeus-app .well {
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    background: #fafbfc;
+    box-shadow: none;
+}
+
+.zeus-app .list-group-item:first-child { border-top-left-radius: var(--z-radius-sm); border-top-right-radius: var(--z-radius-sm); }
+.zeus-app .list-group-item:last-child { border-bottom-left-radius: var(--z-radius-sm); border-bottom-right-radius: var(--z-radius-sm); }
+
+/* ================= Plugins ================= */
+
+.zeus-app .select2-container--default .select2-selection--single,
+.zeus-app .select2-container--default .select2-selection--multiple {
+    min-height: 38px;
+    border: 1.5px solid var(--z-border-strong);
+    border-radius: var(--z-radius-sm);
+}
+
+.zeus-app .select2-container--default .select2-selection--single .select2-selection__rendered { line-height: 35px; }
+.zeus-app .select2-container--default .select2-selection--single .select2-selection__arrow { height: 36px; }
+
+.zeus-app .select2-container--default.select2-container--focus .select2-selection--single,
+.zeus-app .select2-container--default.select2-container--open .select2-selection--single,
+.zeus-app .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: var(--z-primary);
+    box-shadow: 0 0 0 3px rgba(60, 141, 188, .15);
+}
+
+.zeus-app .select2-dropdown {
+    border: 1px solid var(--z-border-strong);
+    border-radius: var(--z-radius-sm);
+    box-shadow: var(--z-shadow-lg);
+}
+
+.zeus-app .select2-container--default .select2-results__option--highlighted[aria-selected] { background: var(--z-primary-600); }
+
+.zeus-app .datepicker.dropdown-menu {
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    box-shadow: var(--z-shadow-lg);
+}
+
+.zeus-app .datepicker table tr td.active,
+.zeus-app .datepicker table tr td.active:hover { background: var(--z-primary-600) !important; }
+
+.zeus-app .dropdown-menu {
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius-sm);
+    box-shadow: var(--z-shadow-lg);
+}
+
+/* ================= Footer ================= */
+
+.zeus-app .main-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--z-border);
+    background: var(--z-surface);
+    color: var(--z-muted);
+    font-size: 13px;
+}
+
+.zeus-app .main-footer strong { color: var(--z-text-2); }
+
+/* ================= Dashboard ================= */
+
+.zeus-hero {
+    position: relative;
+    margin-bottom: 22px;
+    padding: 26px 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #fff;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(95, 176, 221, .45) 0, transparent 45%),
+        linear-gradient(135deg, var(--z-navy) 0%, var(--z-navy-900) 100%);
+    box-shadow: var(--z-shadow);
+}
+
+.zeus-hero::after {
+    content: "\f0e7";
+    position: absolute;
+    right: 28px;
+    bottom: -28px;
+    font-family: FontAwesome;
+    font-size: 150px;
+    line-height: 1;
+    color: rgba(255, 255, 255, .06);
+    pointer-events: none;
+}
+
+.zeus-hero__date {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .65);
+}
+
+.zeus-hero h2 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+}
+
+.zeus-hero p { margin: 0; color: rgba(255, 255, 255, .78); }
+
+.zeus-hero__chips { margin-top: 16px; }
+
+.zeus-hero__chips span {
+    display: inline-block;
+    margin: 0 6px 6px 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: rgba(255, 255, 255, .12);
+}
+
+.zeus-hero__chips i { margin-right: 5px; opacity: .8; }
+
+.zeus-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.zeus-kpi {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    background: var(--z-surface);
+    box-shadow: var(--z-shadow);
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+
+.zeus-kpi:hover {
+    transform: translateY(-2px);
+    border-color: var(--z-border-strong);
+    box-shadow: 0 8px 20px rgba(16, 24, 40, .08);
+}
+
+.zeus-kpi__icon {
+    display: inline-flex;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.zeus-kpi__body { min-width: 0; }
+
+.zeus-kpi__label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--z-muted);
+}
+
+.zeus-kpi__value {
+    margin: 2px 0 1px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    color: var(--z-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.zeus-kpi__value small { font-size: 14px; font-weight: 600; color: var(--z-muted); }
+
+.zeus-kpi__hint { margin: 0; font-size: 12.5px; color: var(--z-muted); }
+
+.zeus-tone-blue   { background: #e6f1f8; color: #2f7aa6; }
+.zeus-tone-amber  { background: #fff3dc; color: #b26a00; }
+.zeus-tone-violet { background: #efeafb; color: #6a4bc4; }
+.zeus-tone-teal   { background: #e0f4f1; color: #13806f; }
+.zeus-tone-green  { background: #e7f6ee; color: #1e8e5a; }
+.zeus-tone-slate  { background: #edf0f3; color: #4b5b6b; }
+
+.zeus-section-title {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--z-text);
+}
+
+.zeus-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.zeus-module {
+    padding: 18px;
+    border: 1px solid var(--z-border);
+    border-radius: var(--z-radius);
+    background: var(--z-surface);
+    box-shadow: var(--z-shadow);
+}
+
+.zeus-module__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.zeus-module__head i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    font-size: 16px;
+    color: var(--z-primary-600);
+    background: var(--z-primary-50);
+}
+
+.zeus-module__head h4 { margin: 0; font-size: 15px; font-weight: 700; }
+.zeus-module__head small { display: block; color: var(--z-muted); font-size: 12px; }
+
+.zeus-module__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.zeus-module__links a {
+    padding: 5px 10px;
+    border: 1px solid var(--z-border);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--z-text-2);
+    background: #fafbfc;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.zeus-module__links a:hover {
+    border-color: var(--z-primary);
+    background: var(--z-primary-50);
+    color: var(--z-primary-600);
+}
+
+/* ================= Reduced motion ================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .zeus-app *,
+    .zeus-app *::before,
+    .zeus-app *::after { transition: none !important; animation: none !important; }
+}

@@ -177,6 +177,11 @@ de permisos (lectura / inserción / edición / borrado), administrable desde
     documentos.
 - Las rutas de los módulos están en `routes/modulos/*.php` y se incluyen
   solas desde `routes/modulos.php`.
+- El diseño está en `public/assets/css/zeus-theme.css` (todas las pantallas)
+  y `public/assets/css/login.css` (login). El tema se carga después de
+  AdminLTE y re-estiliza su markup estándar (`box`, `table`, `btn`, `modal`,
+  `label`…), así que las vistas nuevas solo necesitan las clases habituales
+  de AdminLTE/Bootstrap 3. Evitá los colores inline: rompen la consistencia.
 
 ## Infraestructura Docker
 

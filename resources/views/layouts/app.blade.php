@@ -1,59 +1,79 @@
+@php
+    $usuario = auth()->user();
+    $menu = $usuario->menu();
+    $slugActual = request()->segment(1);
+
+    // Module and page for the current URL, used for the active menu state and breadcrumbs.
+    $moduloActual = $menu->first(fn ($m) => $m->paginas->contains('pag_direc', $slugActual));
+    $paginaActual = $moduloActual?->paginas->firstWhere('pag_direc', $slugActual);
+
+    $nombre = trim(($usuario->funcionario->fun_nombre ?? '').' '.($usuario->funcionario->fun_apellido ?? '')) ?: $usuario->usu_nick;
+    $iniciales = collect(preg_split('/\s+/', $nombre))->filter()->take(2)
+        ->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))->implode('');
+@endphp
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name') }} @hasSection('title') - @yield('title') @endif</title>
+    <meta name="theme-color" content="#1f3a52">
+    <title>@hasSection('title')@yield('title') · @endif{{ config('app.name') }}</title>
 
     <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/font-awesome-4.4.0/css/font-awesome.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/ionicons-2.0.1/css/ionicons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/plugins/jvectormap/jquery-jvectormap-1.2.2.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/select2/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/AdminLTE.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/iCheck/square/blue.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/datepicker/datepicker3.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatables/dataTables.bootstrap.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/skins/skin-blue.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/zeus-theme.css') }}?v=3">
     @stack('styles')
 </head>
-<body class="hold-transition skin-blue sidebar-mini">
+<body class="hold-transition skin-blue sidebar-mini zeus-app">
 <div class="wrapper">
 
     <header class="main-header">
         <a href="{{ route('dashboard') }}" class="logo">
-            <span class="logo-mini">S<b>Z</b></span>
-            <span class="logo-lg">Sistema ZEUS</span>
+            <span class="logo-mini"><span class="zeus-mark"><i class="fa fa-bolt"></i></span></span>
+            <span class="logo-lg"><span class="zeus-mark"><i class="fa fa-bolt"></i></span> Sistema <b>ZEUS</b></span>
         </a>
         <nav class="navbar navbar-static-top" role="navigation">
-            <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
-                <span class="sr-only">Toggle navigation</span>
+            <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button" aria-label="Mostrar u ocultar menú">
+                <span class="sr-only">Mostrar u ocultar menú</span>
             </a>
             <div class="navbar-custom-menu">
                 <ul class="nav navbar-nav">
+                    <li class="zeus-navbar-branch hidden-xs">
+                        <span><i class="fa fa-building-o"></i> {{ $usuario->sucursal->suc_des ?? 'Sin sucursal' }}</span>
+                    </li>
                     <li class="dropdown user user-menu">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                            <img src="{{ asset('assets/img/user2-160x160.jpg') }}" class="user-image" alt="Usuario">
-                            <span class="hidden-xs">{{ auth()->user()->usu_nick }}</span>
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true">
+                            <span class="zeus-avatar zeus-avatar--sm">{{ $iniciales }}</span>
+                            <span class="hidden-xs zeus-user-name">{{ $usuario->usu_nick }}</span>
+                            <i class="fa fa-angle-down hidden-xs"></i>
                         </a>
-                        <ul class="dropdown-menu">
-                            <li class="user-header">
-                                <img src="{{ asset('assets/img/user2-160x160.jpg') }}" class="img-circle" alt="Usuario">
-                                <p>
-                                    {{ auth()->user()->funcionario->fun_nombre ?? auth()->user()->usu_nick }}
-                                    {{ auth()->user()->funcionario->fun_apellido ?? '' }}
-                                    <small>Grupo: {{ auth()->user()->grupo->gru_nombre ?? '' }}</small>
-                                    <small>Sucursal: {{ auth()->user()->sucursal->suc_des ?? '' }}</small>
-                                </p>
-                            </li>
-                            <li class="user-footer">
-                                <div class="pull-right">
-                                    <form method="POST" action="{{ route('logout') }}">
-                                        @csrf
-                                        <button type="submit" class="btn btn-default">Salir</button>
-                                    </form>
+                        <ul class="dropdown-menu zeus-user-dropdown">
+                            <li class="zeus-user-dropdown__head">
+                                <span class="zeus-avatar zeus-avatar--lg">{{ $iniciales }}</span>
+                                <div>
+                                    <strong>{{ $nombre }}</strong>
+                                    <small>{{ '@'.$usuario->usu_nick }}</small>
                                 </div>
+                            </li>
+                            <li class="zeus-user-dropdown__meta">
+                                <div><i class="fa fa-users"></i> {{ $usuario->grupo->gru_nombre ?? '—' }}</div>
+                                <div><i class="fa fa-building-o"></i> {{ $usuario->sucursal->suc_des ?? '—' }}</div>
+                            </li>
+                            <li class="zeus-user-dropdown__foot">
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="btn btn-default btn-block">
+                                        <i class="fa fa-sign-out"></i> Cerrar sesión
+                                    </button>
+                                </form>
                             </li>
                         </ul>
                     </li>
@@ -65,30 +85,32 @@
     <aside class="main-sidebar">
         <section class="sidebar">
             <div class="user-panel">
-                <div class="pull-left image">
-                    <img src="{{ asset('assets/img/user2-160x160.jpg') }}" class="img-circle" alt="Usuario">
-                </div>
-                <div class="pull-left info">
-                    <p>{{ auth()->user()->usu_nick }}</p>
-                    <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+                <span class="zeus-avatar">{{ $iniciales }}</span>
+                <div class="info">
+                    <p>{{ $nombre }}</p>
+                    <span><i class="fa fa-circle text-success"></i> {{ $usuario->grupo->gru_nombre ?? 'En línea' }}</span>
                 </div>
             </div>
-            <br>
+
             <ul class="sidebar-menu">
                 <li class="header">Menú principal</li>
                 <li class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <a href="{{ route('dashboard') }}"><span class="glyphicon glyphicon-home"></span> <strong>Inicio</strong></a>
+                    <a href="{{ route('dashboard') }}"><i class="fa fa-home"></i> <span>Inicio</span></a>
                 </li>
 
-                @foreach (auth()->user()->menu() as $modulo)
-                    <li class="treeview">
+                @foreach ($menu as $modulo)
+                    @php $abierto = $moduloActual && $moduloActual->id_modulo === $modulo->id_modulo; @endphp
+                    <li class="treeview {{ $abierto ? 'active' : '' }}">
                         <a href="#">
-                            <i class="ion ion-clipboard"></i><span>{{ $modulo->modu_nombre }}</span>
+                            <i class="fa {{ $modulo->icono() }}"></i>
+                            <span>{{ $modulo->modu_nombre }}</span>
                             <i class="fa fa-angle-left pull-right"></i>
                         </a>
-                        <ul class="treeview-menu">
+                        <ul class="treeview-menu {{ $abierto ? 'menu-open' : '' }}">
                             @foreach ($modulo->paginas as $pagina)
-                                <li><a href="{{ url($pagina->pag_direc) }}"><i class="fa fa-circle-o"></i> {{ $pagina->pag_nombre }}</a></li>
+                                <li class="{{ $pagina->pag_direc === $slugActual ? 'active' : '' }}">
+                                    <a href="{{ url($pagina->pag_direc) }}"><i class="fa fa-circle-o"></i> {{ $pagina->pag_nombre }}</a>
+                                </li>
                             @endforeach
                         </ul>
                     </li>
@@ -100,18 +122,40 @@
     <div class="content-wrapper">
         <section class="content-header">
             <h1>@yield('title')</h1>
+            <ol class="breadcrumb">
+                <li><a href="{{ route('dashboard') }}"><i class="fa fa-home"></i> Inicio</a></li>
+                @if ($moduloActual)
+                    <li>{{ $moduloActual->modu_nombre }}</li>
+                    @if ($paginaActual && request()->segment(2))
+                        <li><a href="{{ url($paginaActual->pag_direc) }}">{{ $paginaActual->pag_nombre }}</a></li>
+                        <li class="active">@yield('title')</li>
+                    @elseif ($paginaActual)
+                        <li class="active">{{ $paginaActual->pag_nombre }}</li>
+                    @endif
+                @endif
+            </ol>
         </section>
         <section class="content">
             @if (session('status'))
-                <div class="alert alert-success">{{ session('status') }}</div>
+                <div class="alert alert-success alert-dismissible zeus-flash" role="status">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">&times;</button>
+                    <i class="fa fa-check-circle"></i> {{ session('status') }}
+                </div>
             @endif
             @if ($errors->any() && ! $errors->has('usu_nick'))
-                <div class="alert alert-danger">
-                    <ul style="margin-bottom:0">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
+                <div class="alert alert-danger alert-dismissible" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">&times;</button>
+                    <i class="fa fa-exclamation-circle"></i>
+                    @if ($errors->count() === 1)
+                        {{ $errors->first() }}
+                    @else
+                        <strong>Revisá los siguientes datos:</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
                 </div>
             @endif
 
@@ -120,8 +164,8 @@
     </div>
 
     <footer class="main-footer">
-        <div class="pull-right hidden-xs"><b>Version</b> 2.0</div>
-        <strong>Sistema ZEUS</strong> &mdash; Todos los derechos reservados.
+        <div class="pull-right hidden-xs">Versión 2.0</div>
+        <strong>Sistema ZEUS</strong> &copy; {{ date('Y') }}
     </footer>
 </div>
 
@@ -133,6 +177,23 @@
 <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/iCheck/icheck.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datepicker/bootstrap-datepicker.js') }}"></script>
+<script>
+    // Success messages fade out on their own; errors stay until dismissed.
+    setTimeout(function () { $('.zeus-flash').fadeTo(400, 0).slideUp(250, function () { $(this).remove(); }); }, 5000);
+    // Remember the collapsed/expanded sidebar between pages.
+    (function () {
+        try {
+            if (localStorage.getItem('zeus.sidebar') === 'collapsed' && $(window).width() > 767) {
+                $('body').addClass('sidebar-collapse');
+            }
+            $('.sidebar-toggle').on('click', function () {
+                setTimeout(function () {
+                    localStorage.setItem('zeus.sidebar', $('body').hasClass('sidebar-collapse') ? 'collapsed' : 'expanded');
+                }, 0);
+            });
+        } catch (e) {}
+    })();
+</script>
 @stack('scripts')
 </body>
 </html>

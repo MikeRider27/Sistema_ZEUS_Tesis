@@ -173,6 +173,11 @@ matrix (read / create / edit / delete), managed from
     documents reference it.
 - Module routes live in `routes/modulos/*.php` and are included automatically
   by `routes/modulos.php`.
+- The look is defined in `public/assets/css/zeus-theme.css` (all pages) and
+  `public/assets/css/login.css` (login). The theme loads after AdminLTE and
+  restyles its standard markup (`box`, `table`, `btn`, `modal`, `label`…), so
+  new views only need the usual AdminLTE/Bootstrap 3 classes. Avoid inline
+  colours: they break the consistent look.
 
 ## Docker infrastructure
 

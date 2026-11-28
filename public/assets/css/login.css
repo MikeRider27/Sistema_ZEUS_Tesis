@@ -1,0 +1,448 @@
+/* Sistema ZEUS — login screen */
+
+:root {
+    --zeus-primary: #3c8dbc;          /* AdminLTE skin-blue, same as the app */
+    --zeus-primary-dark: #2f7aa6;
+    --zeus-navy: #1f3a52;
+    --zeus-navy-deep: #142739;
+    --zeus-text: #1f2933;
+    --zeus-muted: #66788a;
+    --zeus-border: #d5dde5;
+    --zeus-bg: #f4f7fa;
+    --zeus-surface: #ffffff;
+    --zeus-danger: #c0392b;
+    --zeus-danger-bg: #fdecea;
+    --zeus-warning: #9a6700;
+    --zeus-radius: 10px;
+    --zeus-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body.zeus-auth {
+    margin: 0;
+    font-family: var(--zeus-font);
+    font-size: 15px;
+    color: var(--zeus-text);
+    background: var(--zeus-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+.zeus-auth__shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Brand panel ---------- */
+
+.zeus-brand {
+    position: relative;
+    flex: 1 1 52%;
+    display: flex;
+    overflow: hidden;
+    color: #fff;
+    background: #05090f;
+}
+
+/* ---------- Storm / lightning ---------- */
+
+.zeus-storm {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.zs-layer {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* main channel vs. thinner branches, three layers each: halo, glow, white core */
+.zs-halo { stroke: #4aa3d8; stroke-width: 34px; opacity: .85; }
+.zs-glow { stroke: #a6dcff; stroke-width: 10px; opacity: 1; }
+.zs-core { stroke: #ffffff; stroke-width: 3.4px; }
+.zs-halo.zs-thin { stroke-width: 16px; opacity: .55; }
+.zs-glow.zs-thin { stroke-width: 5px; opacity: .8; }
+.zs-core.zs-thin { stroke-width: 1.6px; opacity: .95; }
+
+.zs-far { opacity: .28; }
+
+.zs-bolt {
+    animation: zs-strike 7s infinite;
+    transform-origin: 70% 0;
+}
+
+.zs-flash {
+    opacity: .5;
+    animation: zs-flash 7s infinite;
+}
+
+/* a quick double strike every few seconds, dim glow in between */
+@keyframes zs-strike {
+    0%, 100% { opacity: .78; }
+    58%      { opacity: .78; }
+    60%      { opacity: 1; }
+    61%      { opacity: .35; }
+    63%      { opacity: 1; }
+    68%      { opacity: .85; }
+}
+
+@keyframes zs-flash {
+    0%, 100% { opacity: .45; }
+    58%      { opacity: .45; }
+    60%      { opacity: 1; }
+    61%      { opacity: .3; }
+    63%      { opacity: .95; }
+    70%      { opacity: .5; }
+}
+
+/* dark scrim on the left so the copy stays readable over the bolt */
+.zeus-brand::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(3, 6, 10, .7) 0%, rgba(3, 6, 10, .35) 40%, rgba(3, 6, 10, 0) 62%);
+    pointer-events: none;
+}
+
+.zeus-brand__copy h1,
+.zeus-brand__copy p,
+.zeus-brand__features li { text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+
+.zeus-brand__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 56px 56px 40px;
+}
+
+.zeus-brand__logo,
+.zeus-mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    letter-spacing: .2px;
+}
+
+.zeus-brand__name strong,
+.zeus-mobile-logo strong { font-weight: 700; }
+
+.zeus-brand__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 22px;
+    color: #fff;
+    background: linear-gradient(135deg, #5fb0dd 0%, var(--zeus-primary) 60%, var(--zeus-primary-dark) 100%);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+}
+
+.zeus-brand__copy {
+    margin-top: auto;
+    padding-top: 64px;
+}
+
+.zeus-brand__copy h1 {
+    margin: 0 0 14px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.4px;
+}
+
+.zeus-brand__copy p {
+    margin: 0;
+    font-size: 17px;
+    color: rgba(255, 255, 255, .72);
+}
+
+.zeus-brand__features {
+    list-style: none;
+    margin: 36px 0 0;
+    padding: 0;
+}
+
+.zeus-brand__features li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    color: rgba(255, 255, 255, .88);
+}
+
+.zeus-brand__features i {
+    flex: 0 0 34px;
+    height: 34px;
+    line-height: 34px;
+    text-align: center;
+    border-radius: 8px;
+    color: #9fd0ec;
+    background: rgba(255, 255, 255, .08);
+}
+
+.zeus-brand__foot {
+    margin: auto 0 0;
+    padding-top: 48px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .5);
+}
+
+/* ---------- Form panel ---------- */
+
+.zeus-panel {
+    flex: 1 1 48%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    background: var(--zeus-surface);
+}
+
+.zeus-panel__inner {
+    width: 100%;
+    max-width: 380px;
+    animation: zeus-rise .45s ease-out both;
+}
+
+.zeus-mobile-logo {
+    display: none;
+    margin-bottom: 32px;
+    color: var(--zeus-navy);
+}
+
+.zeus-panel__header h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -.3px;
+    color: var(--zeus-text);
+}
+
+.zeus-panel__header p {
+    margin: 0 0 28px;
+    color: var(--zeus-muted);
+}
+
+.zeus-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border: 1px solid rgba(192, 57, 43, .25);
+    border-radius: var(--zeus-radius);
+    color: var(--zeus-danger);
+    background: var(--zeus-danger-bg);
+    font-size: 14px;
+    animation: zeus-shake .35s ease-in-out;
+}
+
+.zeus-alert i { margin-top: 2px; font-size: 16px; }
+
+.zeus-field { margin-bottom: 18px; }
+
+.zeus-field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e4c59;
+}
+
+.zeus-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--zeus-border);
+    border-radius: var(--zeus-radius);
+    background: #fbfcfd;
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+
+.zeus-input:hover { border-color: #b7c4d1; }
+
+.zeus-input:focus-within {
+    border-color: var(--zeus-primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(60, 141, 188, .15);
+}
+
+.zeus-input.is-invalid {
+    border-color: var(--zeus-danger);
+    box-shadow: 0 0 0 4px rgba(192, 57, 43, .1);
+}
+
+.zeus-input > .fa {
+    width: 44px;
+    text-align: center;
+    font-size: 16px;
+    color: #8a9aab;
+    transition: color .15s;
+}
+
+.zeus-input:focus-within > .fa { color: var(--zeus-primary); }
+
+.zeus-input input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px 0 0;
+    border: 0;
+    outline: 0;
+    font-size: 15px;
+    color: var(--zeus-text);
+    background: transparent;
+}
+
+.zeus-input input::placeholder { color: #a3b0bd; }
+
+/* keep Chrome autofill from painting the field yellow */
+.zeus-input input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 40px #fff inset;
+    -webkit-text-fill-color: var(--zeus-text);
+}
+
+.zeus-input__toggle {
+    width: 44px;
+    height: 46px;
+    border: 0;
+    border-radius: 0 var(--zeus-radius) var(--zeus-radius) 0;
+    color: #8a9aab;
+    background: transparent;
+    cursor: pointer;
+}
+
+.zeus-input__toggle:hover { color: var(--zeus-primary); }
+
+.zeus-input__toggle:focus-visible {
+    outline: 2px solid var(--zeus-primary);
+    outline-offset: -4px;
+}
+
+.zeus-hint {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--zeus-warning);
+}
+
+.zeus-hint[hidden] { display: none; }
+
+.zeus-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 4px 0 24px;
+    font-weight: 400;
+    font-size: 14px;
+    color: #3e4c59;
+    cursor: pointer;
+    user-select: none;
+}
+
+.zeus-check input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--zeus-primary);
+    cursor: pointer;
+}
+
+.zeus-submit {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: var(--zeus-radius);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .2px;
+    color: #fff;
+    background: linear-gradient(180deg, #4598c8 0%, var(--zeus-primary-dark) 100%);
+    box-shadow: 0 6px 16px rgba(47, 122, 166, .3);
+    cursor: pointer;
+    transition: transform .12s, box-shadow .15s, filter .15s;
+}
+
+.zeus-submit:hover { filter: brightness(1.06); box-shadow: 0 8px 20px rgba(47, 122, 166, .38); }
+.zeus-submit:active { transform: translateY(1px); }
+
+.zeus-submit:focus-visible {
+    outline: 3px solid rgba(60, 141, 188, .45);
+    outline-offset: 2px;
+}
+
+.zeus-submit__icon { transition: transform .15s; }
+.zeus-submit:hover .zeus-submit__icon { transform: translateX(3px); }
+
+.zeus-submit__spinner { display: none; }
+.zeus-submit.is-loading { cursor: progress; filter: saturate(.8); }
+.zeus-submit.is-loading .zeus-submit__icon { display: none; }
+.zeus-submit.is-loading .zeus-submit__spinner { display: inline-block; }
+
+.zeus-panel__help {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #edf1f5;
+    font-size: 13px;
+    color: var(--zeus-muted);
+}
+
+.zeus-panel__help i { margin-right: 4px; color: #9aabba; }
+
+/* ---------- Motion ---------- */
+
+@keyframes zeus-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes zeus-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zeus-panel__inner, .zeus-alert, .zs-bolt, .zs-flash { animation: none; }
+    .zeus-submit, .zeus-submit__icon, .zeus-input { transition: none; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 991px) {
+    .zeus-brand__inner { padding: 40px 36px 32px; }
+    .zeus-brand__copy h1 { font-size: 28px; }
+}
+
+@media (max-width: 767px) {
+    .zeus-auth__shell { display: block; }
+    .zeus-brand { display: none; }
+
+    body.zeus-auth { background: var(--zeus-surface); }
+
+    .zeus-panel {
+        min-height: 100vh;
+        align-items: flex-start;
+        padding: 40px 16px;
+    }
+
+    .zeus-mobile-logo { display: flex; }
+    .zeus-panel__header h2 { font-size: 24px; }
+}
