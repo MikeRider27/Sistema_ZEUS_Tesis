@@ -15,7 +15,8 @@ class ModulosController extends Controller
 
         $modulos = Modulos::query()
             ->when($buscar, fn ($q) => $q->whereRaw(
-                "(id_modulo || upper(modu_nombre)) like upper(?)",
+                // accent-insensitive: "gestion" also finds "Gestión"
+                "translate(id_modulo || upper(modu_nombre), 'ÁÉÍÓÚÜ', 'AEIOUU') like translate(upper(?), 'ÁÉÍÓÚÜ', 'AEIOUU')",
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_modulo')

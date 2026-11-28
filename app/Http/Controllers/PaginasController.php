@@ -16,7 +16,8 @@ class PaginasController extends Controller
 
         $paginas = Paginas::with('modulos')
             ->when($buscar, fn ($q) => $q->whereRaw(
-                "(id_pag || upper(pag_nombre) || upper(pag_direc)) like upper(?)",
+                // accent-insensitive: "credito" also finds "Nota de Crédito"
+                "translate(id_pag || upper(pag_nombre) || upper(pag_direc), 'ÁÉÍÓÚÜ', 'AEIOUU') like translate(upper(?), 'ÁÉÍÓÚÜ', 'AEIOUU')",
                 ['%'.$buscar.'%']
             ))
             ->orderBy('id_pag')
