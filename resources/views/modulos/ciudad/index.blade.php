@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('ciudad', 'borrar'))
-                                        <form action="{{ route('ciudad.destroy', $ciudad) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la ciudad {{ $ciudad->ciu_des }}?');">
+                                        <form action="{{ route('ciudad.destroy', $ciudad) }}" method="POST" style="display:inline" data-confirm="¿Borrar la ciudad {{ $ciudad->ciu_des }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

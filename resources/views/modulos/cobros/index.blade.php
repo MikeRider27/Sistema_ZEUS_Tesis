@@ -76,7 +76,7 @@
                                     </a>
                                 @endif
                                 @if ((int) $cobro->id_estado !== 0 && $puede->puedeAcceder('cobros', 'borrar'))
-                                    <form action="{{ route('cobros.destroy', $cobro) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular el cobro Nº {{ $cobro->id_cobros }}? La cuota volverá a quedar pendiente.');">
+                                    <form action="{{ route('cobros.destroy', $cobro) }}" method="POST" style="display:inline" data-confirm="¿Anular el cobro Nº {{ $cobro->id_cobros }}? La cuota volverá a quedar pendiente.">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-xs btn-danger" title="Anular"><i class="fa fa-close"></i></button>

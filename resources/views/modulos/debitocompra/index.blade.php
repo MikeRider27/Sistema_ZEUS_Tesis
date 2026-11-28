@@ -69,7 +69,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('debitocompra', 'borrar') && $nota->id_estado != 0)
-                                <form action="{{ route('debitocompra.destroy', $nota) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la nota de débito Nro. {{ $nota->numero }}?');">
+                                <form action="{{ route('debitocompra.destroy', $nota) }}" method="POST" style="display:inline" data-confirm="¿Anular la nota de débito Nro. {{ $nota->numero }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

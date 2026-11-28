@@ -186,8 +186,8 @@
 
     function opciones(seleccionado) {
         return MATERIALES.map(function (m) {
-            return '<option value="' + m.id + '" data-precio="' + m.precio + '" data-impuesto="' + m.impuesto + '"' +
-                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + m.descripcion + '</option>';
+            return '<option value="' + m.id + '" data-precio="' + m.precio + '" data-impuesto="' + zeusEsc(m.impuesto) + '"' +
+                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + zeusEsc(m.descripcion) + '</option>';
         }).join('');
     }
 

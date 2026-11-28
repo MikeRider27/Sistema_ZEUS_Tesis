@@ -64,7 +64,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('proveedor', 'borrar'))
-                                <form action="{{ route('proveedor.destroy', $proveedor) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el proveedor {{ $proveedor->prov_razon_social }}?');">
+                                <form action="{{ route('proveedor.destroy', $proveedor) }}" method="POST" style="display:inline" data-confirm="¿Borrar el proveedor {{ $proveedor->prov_razon_social }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger">

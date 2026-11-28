@@ -85,7 +85,7 @@
                                     </a>
                                 @endif
                                 @if ((int) $apertura->id_estado !== 0 && $puede->puedeAcceder('aperturacierre', 'borrar'))
-                                    <form action="{{ route('aperturacierre.destroy', $apertura) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la apertura Nº {{ $apertura->id_apcica }}?');">
+                                    <form action="{{ route('aperturacierre.destroy', $apertura) }}" method="POST" style="display:inline" data-confirm="¿Anular la apertura Nº {{ $apertura->id_apcica }}?">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-xs btn-danger" title="Anular"><i class="fa fa-close"></i></button>

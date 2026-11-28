@@ -73,7 +73,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('ajuste', 'borrar') && $ajuste->id_estado != 0)
-                                <form action="{{ route('ajuste.destroy', $ajuste) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular el ajuste Nro. {{ $ajuste->id_ajuste }}? Se revertirá el stock.');">
+                                <form action="{{ route('ajuste.destroy', $ajuste) }}" method="POST" style="display:inline" data-confirm="¿Anular el ajuste Nro. {{ $ajuste->id_ajuste }}? Se revertirá el stock.">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

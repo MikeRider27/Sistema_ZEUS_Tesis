@@ -179,6 +179,26 @@
 <script src="{{ asset('assets/plugins/iCheck/icheck.min.js') }}"></script>
 <script src="{{ asset('assets/plugins/datepicker/bootstrap-datepicker.js') }}"></script>
 <script>
+    // Escape text before it goes into HTML built in JavaScript (innerHTML).
+    // Names, descriptions etc. come from the database and must never be
+    // interpreted as markup.
+    window.zeusEsc = function (value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+
+    // <form data-confirm="..."> asks before submitting. The message is read
+    // as plain text from the attribute, never evaluated as JavaScript (the
+    // old inline confirm() handlers with Blade output let a stored name
+    // break out of the JS string and run code).
+    document.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (form.dataset && form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
+            e.preventDefault();
+        }
+    });
+
     // Success messages fade out on their own; errors stay until dismissed.
     setTimeout(function () { $('.zeus-flash').fadeTo(400, 0).slideUp(250, function () { $(this).remove(); }); }, 5000);
     // Remember the collapsed/expanded sidebar between pages.

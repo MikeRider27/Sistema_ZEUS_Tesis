@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('marca', 'borrar'))
-                                        <form action="{{ route('marca.destroy', $marca) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la marca {{ $marca->mar_des }}?');">
+                                        <form action="{{ route('marca.destroy', $marca) }}" method="POST" style="display:inline" data-confirm="¿Borrar la marca {{ $marca->mar_des }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

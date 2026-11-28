@@ -68,7 +68,7 @@
                             @endif
                             @if ($puede->puedeAcceder('diagnostico', 'borrar') && $diagnostico->id_estado != 0)
                                 <form action="{{ route('diagnostico.destroy', $diagnostico->id_diagnostico) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular el diagnostico Nro. {{ $diagnostico->id_diagnostico }}?');">
+                                      data-confirm="¿Anular el diagnostico Nro. {{ $diagnostico->id_diagnostico }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

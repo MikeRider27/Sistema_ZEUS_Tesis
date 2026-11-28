@@ -193,7 +193,7 @@
             opciones += '<option value="' + x.material + '-' + x.deposito + '"'
                 + ' data-material="' + x.material + '"'
                 + ' data-deposito="' + x.deposito + '"'
-                + ' data-disponible="' + x.disponible + '">' + x.texto + '</option>';
+                + ' data-disponible="' + x.disponible + '">' + zeusEsc(x.texto) + '</option>';
         });
 
         var fila = document.createElement('tr');

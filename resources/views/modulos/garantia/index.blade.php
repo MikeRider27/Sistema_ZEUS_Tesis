@@ -63,7 +63,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('garantia', 'borrar'))
-                                        <form action="{{ route('garantia.destroy', $garantia) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la garantia {{ $garantia->id_garantia }}?');">
+                                        <form action="{{ route('garantia.destroy', $garantia) }}" method="POST" style="display:inline" data-confirm="¿Borrar la garantia {{ $garantia->id_garantia }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

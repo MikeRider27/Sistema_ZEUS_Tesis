@@ -71,7 +71,7 @@
                             @endif
                             @if ($puede->puedeAcceder('recepcion', 'borrar') && $recepcion->id_estado != 0)
                                 <form action="{{ route('recepcion.destroy', $recepcion->id_recepcion) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular la recepcion Nro. {{ $recepcion->id_recepcion }}?');">
+                                      data-confirm="¿Anular la recepcion Nro. {{ $recepcion->id_recepcion }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

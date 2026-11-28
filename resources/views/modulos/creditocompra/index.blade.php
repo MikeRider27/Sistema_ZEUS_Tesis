@@ -71,7 +71,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('creditocompra', 'borrar') && $nota->id_estado != 0)
-                                <form action="{{ route('creditocompra.destroy', $nota) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la nota de crédito Nro. {{ $nota->numero }}?');">
+                                <form action="{{ route('creditocompra.destroy', $nota) }}" method="POST" style="display:inline" data-confirm="¿Anular la nota de crédito Nro. {{ $nota->numero }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

@@ -50,7 +50,8 @@
 <div class="form-group">
     <label class="col-sm-2 control-label">Clave</label>
     <div class="col-sm-10">
-        <input type="password" class="form-control" name="password" autocomplete="new-password" {{ $usuario ? '' : 'required' }}>
+        <input type="password" class="form-control" name="password" autocomplete="new-password" minlength="8" {{ $usuario ? '' : 'required' }}>
+        <p class="help-block">Mínimo 8 caracteres, con letras y números.</p>
         @if ($usuario)
             <p class="help-block">Deje en blanco para mantener la clave actual.</p>
         @endif

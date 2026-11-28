@@ -141,7 +141,7 @@
     function select(nombre, opciones) {
         var html = '<select class="form-control" name="' + nombre + '" required>';
         opciones.forEach(function (o) {
-            html += '<option value="' + o.id + '">' + o.texto + '</option>';
+            html += '<option value="' + o.id + '">' + zeusEsc(o.texto) + '</option>';
         });
         return html + '</select>';
     }

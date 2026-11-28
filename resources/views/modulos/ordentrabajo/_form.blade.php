@@ -159,7 +159,7 @@
     function select(nombre, opciones, clase, seleccionado) {
         var html = '<select class="form-control ' + (clase || '') + '" name="' + nombre + '" required>';
         opciones.forEach(function (o) {
-            html += '<option value="' + o.id + '"' + (String(o.id) === String(seleccionado) ? ' selected' : '') + '>' + o.texto + '</option>';
+            html += '<option value="' + o.id + '"' + (String(o.id) === String(seleccionado) ? ' selected' : '') + '>' + zeusEsc(o.texto) + '</option>';
         });
         return html + '</select>';
     }

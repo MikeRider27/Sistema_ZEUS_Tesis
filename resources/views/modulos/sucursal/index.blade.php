@@ -61,7 +61,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('sucursal', 'borrar'))
-                                <form action="{{ route('sucursal.destroy', $sucursal) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la sucursal {{ $sucursal->suc_des }}?');">
+                                <form action="{{ route('sucursal.destroy', $sucursal) }}" method="POST" style="display:inline" data-confirm="¿Borrar la sucursal {{ $sucursal->suc_des }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger">

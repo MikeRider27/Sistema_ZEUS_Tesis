@@ -59,7 +59,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('usuario', 'borrar'))
-                                        <form action="{{ route('usuario.destroy', $usuario) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el usuario {{ $usuario->usu_nick }}?');">
+                                        <form action="{{ route('usuario.destroy', $usuario) }}" method="POST" style="display:inline" data-confirm="¿Borrar el usuario {{ $usuario->usu_nick }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('nacionalidad', 'borrar'))
-                                        <form action="{{ route('nacionalidad.destroy', $nacionalidad) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la nacionalidad {{ $nacionalidad->nac_des }}?');">
+                                        <form action="{{ route('nacionalidad.destroy', $nacionalidad) }}" method="POST" style="display:inline" data-confirm="¿Borrar la nacionalidad {{ $nacionalidad->nac_des }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

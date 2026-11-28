@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('modulos', 'borrar'))
-                                        <form action="{{ route('modulos.destroy', $modulo) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el modulo {{ $modulo->modu_nombre }}?');">
+                                        <form action="{{ route('modulos.destroy', $modulo) }}" method="POST" style="display:inline" data-confirm="¿Borrar el modulo {{ $modulo->modu_nombre }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

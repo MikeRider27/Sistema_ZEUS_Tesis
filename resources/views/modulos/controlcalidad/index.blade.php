@@ -68,7 +68,7 @@
                             @endif
                             @if ($puede->puedeAcceder('controlcalidad', 'borrar') && $control->id_estado != 0)
                                 <form action="{{ route('controlcalidad.destroy', $control->id_ccalidad) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular el control de calidad Nro. {{ $control->id_ccalidad }}?');">
+                                      data-confirm="¿Anular el control de calidad Nro. {{ $control->id_ccalidad }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

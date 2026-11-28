@@ -71,7 +71,7 @@
                             @endif
                             @if ($puede->puedeAcceder('presupuesto', 'borrar') && $presupuesto->id_estado != 0)
                                 <form action="{{ route('presupuesto.destroy', $presupuesto->id_presupuesto) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular el presupuesto Nro. {{ $presupuesto->id_presupuesto }}?');">
+                                      data-confirm="¿Anular el presupuesto Nro. {{ $presupuesto->id_presupuesto }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('color', 'borrar'))
-                                        <form action="{{ route('color.destroy', $color) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el color {{ $color->col_des }}?');">
+                                        <form action="{{ route('color.destroy', $color) }}" method="POST" style="display:inline" data-confirm="¿Borrar el color {{ $color->col_des }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

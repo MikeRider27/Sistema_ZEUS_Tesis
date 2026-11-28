@@ -110,7 +110,7 @@
         return MATERIALES.map(function (m) {
             return '<option value="' + m.id + '" data-precio="' + m.precio + '"' +
                 (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' +
-                m.descripcion + ' (' + m.impuesto + ')</option>';
+                zeusEsc(m.descripcion) + ' (' + zeusEsc(m.impuesto) + ')</option>';
         }).join('');
     }
 

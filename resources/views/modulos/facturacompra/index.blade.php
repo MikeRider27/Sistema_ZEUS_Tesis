@@ -77,7 +77,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('facturacompra', 'borrar') && $factura->id_estado != 0)
-                                <form action="{{ route('facturacompra.destroy', $factura) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la factura {{ $factura->nrofactura }}?');">
+                                <form action="{{ route('facturacompra.destroy', $factura) }}" method="POST" style="display:inline" data-confirm="¿Anular la factura {{ $factura->nrofactura }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

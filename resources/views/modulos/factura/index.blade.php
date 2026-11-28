@@ -63,7 +63,7 @@
                                 <a href="{{ route('factura.edit', $factura) }}" class="btn btn-xs btn-primary" title="Editar"><span class="glyphicon glyphicon-pencil"></span></a>
                             @endif
                             @if ((int) $factura->id_estado !== 0 && $puede->puedeAcceder('factura', 'borrar'))
-                                <form action="{{ route('factura.destroy', $factura) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la factura Nº {{ $factura->nro_factura }}?');">
+                                <form action="{{ route('factura.destroy', $factura) }}" method="POST" style="display:inline" data-confirm="¿Anular la factura Nº {{ $factura->nro_factura }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular"><i class="fa fa-close"></i></button>

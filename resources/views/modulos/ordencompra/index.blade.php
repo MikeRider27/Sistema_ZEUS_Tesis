@@ -71,7 +71,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('ordencompra', 'borrar') && $orden->id_estado != 0)
-                                <form action="{{ route('ordencompra.destroy', $orden) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la orden Nro. {{ $orden->id_ord_compra }}?');">
+                                <form action="{{ route('ordencompra.destroy', $orden) }}" method="POST" style="display:inline" data-confirm="¿Anular la orden Nro. {{ $orden->id_ord_compra }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

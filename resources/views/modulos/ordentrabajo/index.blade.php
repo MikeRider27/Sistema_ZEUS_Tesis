@@ -68,7 +68,7 @@
                             @endif
                             @if ($puede->puedeAcceder('ordentrabajo', 'borrar') && $orden->id_estado != 0)
                                 <form action="{{ route('ordentrabajo.destroy', $orden->id_ordtrab) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular la orden de trabajo Nro. {{ $orden->id_ordtrab }}?');">
+                                      data-confirm="¿Anular la orden de trabajo Nro. {{ $orden->id_ordtrab }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

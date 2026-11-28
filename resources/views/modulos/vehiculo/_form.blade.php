@@ -135,8 +135,9 @@
 
         marcaSelect.addEventListener('change', filtrarModelos);
         filtrarModelos();
-        if ('{{ old('id_modelo', $vehiculo->id_modelo ?? '') }}' !== '') {
-            modeloSelect.value = '{{ old('id_modelo', $vehiculo->id_modelo ?? '') }}';
+        var modeloInicial = @json((string) old('id_modelo', $vehiculo->id_modelo ?? ''));
+        if (modeloInicial !== '') {
+            modeloSelect.value = modeloInicial;
         }
     })();
 </script>

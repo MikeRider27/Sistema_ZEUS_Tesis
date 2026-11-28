@@ -136,14 +136,14 @@
     function opcionesMaterial(seleccionado) {
         return MATERIALES.map(function (m) {
             return '<option value="' + m.id + '" data-precio="' + m.precio + '"' +
-                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + m.descripcion + '</option>';
+                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + zeusEsc(m.descripcion) + '</option>';
         }).join('');
     }
 
     function opcionesSimples(lista, seleccionado) {
         return lista.map(function (o) {
             return '<option value="' + o.id + '"' +
-                (String(o.id) === String(seleccionado) ? ' selected' : '') + '>' + o.texto + '</option>';
+                (String(o.id) === String(seleccionado) ? ' selected' : '') + '>' + zeusEsc(o.texto) + '</option>';
         }).join('');
     }
 

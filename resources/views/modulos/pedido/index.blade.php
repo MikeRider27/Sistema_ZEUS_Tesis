@@ -67,7 +67,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('pedido', 'borrar') && $pedido->id_estado != 0)
-                                <form action="{{ route('pedido.destroy', $pedido) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular el pedido Nro. {{ $pedido->id_pedido }}?');">
+                                <form action="{{ route('pedido.destroy', $pedido) }}" method="POST" style="display:inline" data-confirm="¿Anular el pedido Nro. {{ $pedido->id_pedido }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

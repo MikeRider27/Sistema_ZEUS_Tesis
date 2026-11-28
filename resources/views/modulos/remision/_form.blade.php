@@ -126,7 +126,7 @@
     function opciones(seleccionado) {
         return MATERIALES.map(function (m) {
             return '<option value="' + m.id + '" data-precio="' + m.precio + '"' +
-                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + m.descripcion + '</option>';
+                (String(m.id) === String(seleccionado) ? ' selected' : '') + '>' + zeusEsc(m.descripcion) + '</option>';
         }).join('');
     }
 

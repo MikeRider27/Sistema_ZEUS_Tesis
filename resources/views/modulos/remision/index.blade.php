@@ -71,7 +71,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('remision', 'borrar') && $remision->id_estado != 0)
-                                <form action="{{ route('remision.destroy', $remision) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Anular la remisión Nro. {{ $remision->id_remision }}?');">
+                                <form action="{{ route('remision.destroy', $remision) }}" method="POST" style="display:inline" data-confirm="¿Anular la remisión Nro. {{ $remision->id_remision }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

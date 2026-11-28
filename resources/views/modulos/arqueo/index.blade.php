@@ -59,7 +59,7 @@
                                 <a href="{{ route('arqueo.edit', $grupo->id_arqueo) }}" class="btn btn-xs btn-primary" title="Editar"><span class="glyphicon glyphicon-pencil"></span></a>
                             @endif
                             @if ($puede->puedeAcceder('arqueo', 'borrar'))
-                                <form action="{{ route('arqueo.destroy', $grupo->id_arqueo) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Eliminar el arqueo del {{ $grupo->fecha }} (apertura Nº {{ $grupo->id_apcica }})?');">
+                                <form action="{{ route('arqueo.destroy', $grupo->id_arqueo) }}" method="POST" style="display:inline" data-confirm="¿Eliminar el arqueo del {{ $grupo->fecha }} (apertura Nº {{ $grupo->id_apcica }})?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Eliminar"><span class="glyphicon glyphicon-trash"></span></button>

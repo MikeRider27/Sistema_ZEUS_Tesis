@@ -68,7 +68,7 @@
                             @endif
                             @if ($puede->puedeAcceder('gestionmateriales', 'borrar') && $gestion->id_estado != 0)
                                 <form action="{{ route('gestionmateriales.destroy', $gestion->id_gmaterial) }}" method="POST" style="display:inline"
-                                      onsubmit="return confirm('¿Anular la gestion Nro. {{ $gestion->id_gmaterial }} y devolver el stock?');">
+                                      data-confirm="¿Anular la gestion Nro. {{ $gestion->id_gmaterial }} y devolver el stock?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger" title="Anular">

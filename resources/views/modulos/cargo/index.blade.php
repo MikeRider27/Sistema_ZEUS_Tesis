@@ -54,7 +54,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('cargo', 'borrar'))
-                                        <form action="{{ route('cargo.destroy', $cargo) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el cargo {{ $cargo->car_des }}?');">
+                                        <form action="{{ route('cargo.destroy', $cargo) }}" method="POST" style="display:inline" data-confirm="¿Borrar el cargo {{ $cargo->car_des }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">

@@ -144,7 +144,7 @@
         }
         var opciones = '';
         opcionesEtapas.forEach(function (o) {
-            opciones += '<option value="' + o.id + '">' + o.texto + '</option>';
+            opciones += '<option value="' + o.id + '">' + zeusEsc(o.texto) + '</option>';
         });
 
         var fila = document.createElement('tr');

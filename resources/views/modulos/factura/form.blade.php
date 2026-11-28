@@ -175,7 +175,7 @@
         function opciones(seleccion) {
             return PIEZAS.map(function (p) {
                 var sel = String(p.id) === String(seleccion) ? ' selected' : '';
-                return '<option value="' + p.id + '"' + sel + '>' + p.descripcion + '</option>';
+                return '<option value="' + p.id + '"' + sel + '>' + zeusEsc(p.descripcion) + '</option>';
             }).join('');
         }
 

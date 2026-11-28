@@ -68,7 +68,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('cliente', 'borrar'))
-                                <form action="{{ route('cliente.destroy', $cliente) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el cliente {{ $cliente->cli_nombre }}?');">
+                                <form action="{{ route('cliente.destroy', $cliente) }}" method="POST" style="display:inline" data-confirm="¿Borrar el cliente {{ $cliente->cli_nombre }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger">

@@ -72,7 +72,7 @@
                                 </a>
                             @endif
                             @if ($puede->puedeAcceder('timbrado', 'borrar'))
-                                <form action="{{ route('timbrado.destroy', $timbrado) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar el timbrado {{ $timbrado->tim_numero }}?');">
+                                <form action="{{ route('timbrado.destroy', $timbrado) }}" method="POST" style="display:inline" data-confirm="¿Borrar el timbrado {{ $timbrado->tim_numero }}?">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-xs btn-danger">

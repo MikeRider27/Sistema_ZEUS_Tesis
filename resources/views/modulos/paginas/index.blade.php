@@ -55,7 +55,7 @@
                                         </a>
                                     @endif
                                     @if ($puede->puedeAcceder('paginas', 'borrar'))
-                                        <form action="{{ route('paginas.destroy', $pagina) }}" method="POST" style="display:inline" onsubmit="return confirm('¿Borrar la pagina {{ $pagina->pag_nombre }}?');">
+                                        <form action="{{ route('paginas.destroy', $pagina) }}" method="POST" style="display:inline" data-confirm="¿Borrar la pagina {{ $pagina->pag_nombre }}?">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-xs btn-danger">
