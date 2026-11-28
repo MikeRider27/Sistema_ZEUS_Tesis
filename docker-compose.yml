@@ -1,64 +1,71 @@
+name: zeus
+
+x-php: &php
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+    args:
+      PHP_VERSION: "8.4.27"
+  image: zeus-php:8.4.27
+  restart: unless-stopped
+  volumes:
+    - .:/var/www/html
+  networks:
+    - zeus
+
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16.14-alpine
     container_name: zeus_db
+    restart: unless-stopped
     environment:
-      POSTGRES_DB: golden_zeus
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 123
+      POSTGRES_DB: ${DB_DATABASE:-golden_zeus}
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-123}
+      TZ: America/Asuncion
     volumes:
       - db_data:/var/lib/postgresql/data
       - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5433:5432"
+      - "${DB_FORWARD_PORT:-5433}:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
     networks:
       - zeus
 
   app:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+    <<: *php
     container_name: zeus_app
-    volumes:
-      - .:/var/www/html
-    env_file:
-      - .env
+    environment:
+      ZEUS_BOOTSTRAP: "1"
     depends_on:
       db:
         condition: service_healthy
-    networks:
-      - zeus
+
+  queue:
+    <<: *php
+    container_name: zeus_queue
+    command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90"]
+    healthcheck:
+      disable: true
+    depends_on:
+      app:
+        condition: service_healthy
 
   webserver:
     image: nginx:1.27-alpine
     container_name: zeus_webserver
+    restart: unless-stopped
     ports:
-      - "8100:80"
+      - "${APP_PORT:-8100}:80"
     volumes:
-      - .:/var/www/html
+      - .:/var/www/html:ro
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      - app
-    networks:
-      - zeus
-
-  queue:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
-    container_name: zeus_queue
-    command: ["php", "artisan", "queue:work", "--tries=3"]
-    volumes:
-      - .:/var/www/html
-    env_file:
-      - .env
-    depends_on:
-      db:
+      app:
         condition: service_healthy
     networks:
       - zeus
