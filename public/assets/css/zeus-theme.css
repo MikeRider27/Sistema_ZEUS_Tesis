@@ -1247,6 +1247,71 @@ body.zeus-app {
     color: var(--z-primary-600);
 }
 
+/* ================= User manual ================= */
+
+.zeus-manual {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+/* not sticky: AdminLTE's .wrapper has overflow:hidden, which disables it;
+   each section has a "Contenido" link back to the index instead */
+.zeus-manual__toc ol { margin: 0 0 14px; padding-left: 20px; line-height: 1.9; }
+.zeus-manual__toc .btn { white-space: normal; }
+
+.zeus-manual__top {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--z-muted) !important;
+}
+
+.zeus-manual__top:hover { color: var(--z-primary-600) !important; }
+.zeus-manual__toc ol a { color: var(--z-text-2) !important; }
+.zeus-manual__toc ol a:hover { color: var(--z-primary-600) !important; }
+
+.zeus-manual__body section { scroll-margin-top: 16px; }
+.zeus-manual__body p,
+.zeus-manual__body li,
+.zeus-manual__body dd { line-height: 1.65; }
+.zeus-manual__body h4 { margin: 18px 0 8px; font-size: 14.5px; }
+.zeus-manual__body .table { margin-bottom: 12px; }
+.zeus-manual__body .table .btn { pointer-events: none; }
+
+.zeus-steps { padding-left: 22px; }
+.zeus-steps li { margin-bottom: 4px; }
+
+.zeus-defs { margin: 0; }
+.zeus-defs dt { margin-top: 12px; color: var(--z-text); }
+.zeus-defs dt:first-child { margin-top: 0; }
+.zeus-defs dd { margin: 3px 0 0; color: var(--z-text-2); }
+
+.zeus-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.zeus-flow span {
+    padding: 5px 11px;
+    border: 1px solid #c6e0ef;
+    border-radius: 999px;
+    background: var(--z-primary-50);
+    color: var(--z-primary-600);
+    font-size: 12.5px;
+    font-weight: 700;
+}
+
+.zeus-flow i { color: #9aabba; }
+
+@media (max-width: 991px) {
+    .zeus-manual { grid-template-columns: 1fr; }
+}
+
 /* ================= Reduced motion ================= */
 
 @media (prefers-reduced-motion: reduce) {

@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/datepicker/datepicker3.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/datatables/dataTables.bootstrap.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/skins/skin-blue.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/zeus-theme.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('assets/css/zeus-theme.css') }}?v=5">
     @stack('styles')
 </head>
 <body class="hold-transition skin-blue sidebar-mini zeus-app">

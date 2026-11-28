@@ -36,7 +36,10 @@ Route::permittedResource('modulos', ModulosController::class)
 Route::permittedResource('paginas', PaginasController::class)
     ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
 
-// Manual de usuario (sirve el PDF legado)
+// Manual de usuario: página actual + el PDF original de 2019 como referencia
 Route::get('manual', [ManualController::class, 'index'])
     ->name('manual.index')
     ->middleware(['auth', 'permiso:manual']);
+Route::get('manual/original', [ManualController::class, 'original'])
+    ->name('manual.original')
+    ->middleware(['auth', 'permiso:manual,leer']);
