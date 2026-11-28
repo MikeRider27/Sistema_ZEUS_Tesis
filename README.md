@@ -1,131 +1,199 @@
 # Sistema ZEUS
 
-Sistema de gestión para taller mecánico y venta de repuestos: clientes,
-vehículos, compras a proveedores, órdenes de trabajo, facturación y caja.
+**English** · [Español](README.es.md)
 
-Trabajo de tesis de **Miguel Ángel Villalba Cabañas** para optar al título de
-**Licenciatura en Análisis de Sistemas Informáticos**, presentado en
-noviembre de 2019.
+Management system for an auto repair shop and spare-parts store: customers,
+vehicles, supplier purchasing, work orders, invoicing and cash register.
 
-La versión original de la tesis fue desarrollada en PHP nativo (procedural,
-sin framework). Este año el proyecto fue actualizado y reescrito por completo
-en arquitectura MVC con Laravel, manteniendo la base de datos y la lógica de
-negocio original. El código PHP nativo de 2019 se conserva en
-[`legacy/`](legacy/) como referencia histórica.
+Thesis project by **Miguel Ángel Villalba Cabañas** for the degree of
+**Licenciatura en Análisis de Sistemas Informáticos**, presented in
+November 2019.
+
+The original thesis was written in native procedural PHP (no framework). This
+year the project was fully rewritten on Laravel using an MVC architecture,
+keeping the original database and business logic. The 2019 native-PHP code is
+kept in [`legacy/`](legacy/) for historical reference.
 
 ## Stack
 
-- **Backend:** Laravel 13 (PHP 8.4)
-- **Base de datos:** PostgreSQL
-- **Infraestructura:** Docker Compose (PHP-FPM + Nginx + PostgreSQL + worker de colas)
-- **Frontend:** AdminLTE (Bootstrap 3), heredado y adaptado del sistema original
+| Layer | Technology |
+|---|---|
+| Backend | Laravel 13 on **PHP 8.4.27** (pinned) |
+| Database | PostgreSQL 16 |
+| Infrastructure | Docker Compose: PHP-FPM, Nginx, PostgreSQL, queue worker |
+| Frontend | AdminLTE (Bootstrap 3), inherited and adapted from the original system |
 
-## Requisitos
+## Requirements
 
-- Docker y Docker Compose
+- Docker and Docker Compose v2
 
-No hace falta PHP, Composer ni PostgreSQL instalados en la máquina: todo el
-stack, incluida la base de datos, corre en contenedores.
+You don't need PHP, Composer or PostgreSQL installed locally. The whole stack,
+database included, runs in containers.
 
-## Puesta en marcha
+## Getting started
 
 ```sh
-cp .env.example .env
+cp .env.example .env        # optional: created automatically on first start
 docker compose up -d --build
 ```
 
-La aplicación queda disponible en **http://localhost:8100**.
+The application is available at **http://localhost:8100**.
 
-Por defecto, `docker compose up` levanta también un contenedor `db` con
-PostgreSQL 16, precargado con el esquema y los datos ya corregidos
-(`docker/postgres/init.sql`) — no requiere correr migraciones aparte. Si en
-cambio querés apuntar a un PostgreSQL propio (local o remoto), editá
-`DB_HOST`/`DB_PORT`/`DB_DATABASE`/`DB_USERNAME`/`DB_PASSWORD` en `.env` antes
-de levantar los contenedores.
+On first start the `app` container automatically:
 
-## Acceso de prueba
+1. runs `composer install` if `vendor/` is missing (the source is bind-mounted,
+   so the image's own `vendor/` is hidden),
+2. creates `.env` from `.env.example` if it doesn't exist,
+3. generates `APP_KEY` if it's empty,
+4. runs pending migrations (`php artisan migrate --force`).
 
-| Usuario | Contraseña | Grupo |
+The first start can take a few minutes while dependencies install. Nginx and
+the queue worker wait until PHP-FPM reports healthy.
+
+### Host ports
+
+| Service | Default | Variable in `.env` |
 |---|---|---|
-| `MAVC` | `123` | ROOT (acceso total) |
-| `LION` | `123` | Gerente General |
+| Web app | `8100` | `APP_PORT` |
+| PostgreSQL | `5433` | `DB_FORWARD_PORT` |
 
-## Estructura del sistema
+### Useful commands
 
-El acceso a cada módulo se controla por grupo de usuario mediante una matriz
-de permisos (lectura / inserción / edición / borrado), administrable desde
-**Administrar Accesos → Permisos**. Los módulos están organizados en:
+```sh
+docker compose ps                         # status and health of each service
+docker compose logs -f app                # application / PHP-FPM logs
+docker compose exec app php artisan test  # run the test suite
+docker compose exec app php artisan tinker
+docker compose down                       # stop (keeps the database volume)
+docker compose down -v                    # stop AND delete the database volume
+```
 
-- **Mantenimiento y Seguridad** — clientes, vehículos, funcionarios, proveedores, catálogos
-- **Gestión de Compras** — pedidos, órdenes de compra, facturas de compra, notas de crédito/débito, ajustes de stock
-- **Gestión de Servicios** — recepción de vehículos, diagnóstico, presupuesto, orden de trabajo, control de calidad
-- **Gestión de Facturación** — apertura/cierre de caja, facturación, cobros, arqueo
-- **Gestión de Informes** — reportes de compras, servicios, facturación y datos referenciales
-- **Configuraciones** — módulos, páginas, manual de usuario
-- **Administrar Accesos** — usuarios y permisos
+## Demo accounts
 
-## Base de datos
+| Username | Password | Group |
+|---|---|---|
+| `MAVC` | `123` | ROOT (full access) |
+| `LION` | `123` | General Manager |
 
-PostgreSQL 16. `docker/postgres/init.sql` es un dump completo de la base ya
-corregida y es lo que carga el contenedor `db` la primera vez que se levanta
-(sobre un volumen vacío; si el volumen `db_data` ya existe, Postgres lo ignora
-y conserva los datos actuales).
+## Database
 
-El esquema original se restauró desde `golden_zeus.backup` (el backup del
-sistema legacy) y se corrigió antes de generar ese dump: se agregaron
-secuencias de auto-incremento en ~60 claves primarias que no las tenían (el
-sistema legacy generaba los IDs manualmente), índices faltantes en columnas
-de clave foránea, se corrigió el tipo de `motivo_garantia.id_motgar` (estaba
-tipado `date` en vez de entero), y se normalizó `paginas.pag_direc` (usada
-como slug de ruta de cada módulo) reemplazando los nombres de archivo PHP
-originales por slugs limpios.
+By default `docker compose up` starts a `db` container with PostgreSQL 16
+(`postgres:16.14-alpine`). On an **empty** `db_data` volume it loads
+`docker/postgres/init.sql`, a full dump of the already-corrected schema and
+data. If the volume already exists, Postgres skips the dump and keeps the
+current data. To restore from scratch, run `docker compose down -v` and then
+`docker compose up -d`.
 
-## Autenticación y permisos
+Schema changes made after the dump live in `database/migrations/` and run
+automatically when the `app` container starts. For example,
+`add_audit_timestamps_to_document_tables` adds `created_at`/`updated_at` to
+the 19 transactional document tables. The migrations are idempotent, so they
+are safe to run on a database that already has the columns.
 
-- `App\Models\Usuario` (tabla `usuario`) es el modelo autenticable, no el
-  `User` por defecto de Laravel. El login es por `usu_nick`, no por email.
-- Las contraseñas legacy están en MD5; `LoginController` valida contra MD5 y
-  la re-hashea a bcrypt de forma transparente en el primer login exitoso.
-- Los permisos replican la tabla `permisos` original: por (grupo, página),
-  cuatro booleanos (leer/insertar/editar/borrar). `Usuario::puedeAcceder($slug,
-  $accion)` los verifica; el middleware `permiso` (`EnsurePermiso`) infiere
-  `$accion` automáticamente según el método del controlador (index/show→leer,
-  create/store→insertar, edit/update→editar, destroy→borrar).
-- `Route::permittedResource($slug, Controller::class)` (macro en
-  `AppServiceProvider`) equivale a `Route::resource()` + middleware `auth` +
-  `permiso:$slug`.
-- El menú lateral (`layouts/app.blade.php`) se arma desde `Usuario::menu()`,
-  que lee `modulos`/`paginas`/`permisos` según el grupo del usuario logueado.
+### Using an external PostgreSQL server
 
-## Convenciones de código
+Edit `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` and `DB_PASSWORD` in
+`.env`. To load the initial data into that server:
 
-- El modelo Eloquent de cada tabla ya existe en `app/Models/` (generado con
-  `php artisan zeus:generate-models` a partir de `information_schema`/
-  `pg_constraint` en vivo). Las claves primarias tienen nombres no estándar
-  (`id_cliente`, no `id`), y `$timestamps = false` en todos los modelos.
-  Volver a correr el generador omite los archivos existentes salvo que se
-  pase `--force`.
-- Los módulos simples de una sola tabla (ej. `ciudad`, `cargo`) usan un único
-  `index.blade.php` con modales Bootstrap 3 para crear/editar/borrar, sin
-  páginas separadas.
-- Los módulos con formularios más largos o selects de clave foránea (ej.
-  `funcionario`, `vehiculo`, `usuario`) usan páginas `create`/`edit` separadas.
-- Los documentos transaccionales de cabecera+detalle (`pedido`, `factura`,
-  `ajuste`, etc.) usan rutas de recurso completas, un editor de líneas en
-  JavaScript plano (agregar/quitar fila), y envuelven la escritura de
-  cabecera+detalle en `DB::transaction()`. Los totales siempre se recalculan
-  en el servidor, nunca se confía en lo enviado por el cliente. La
-  cancelación es una "anulación" (`id_estado` → ANULADO) en vez de borrado
-  físico donde la tabla tiene esa columna y/o es referenciada por otros
-  documentos.
-- Las rutas de los módulos están en `routes/modulos/*.php` (incluidas
-  automáticamente por `routes/modulos.php`), no todas en un solo archivo.
+```sh
+docker run --rm -i -e PGPASSWORD=<password> postgres:16-alpine \
+  psql -h <host> -U <user> -c "CREATE DATABASE golden_zeus"
+docker run --rm -i -e PGPASSWORD=<password> postgres:16-alpine \
+  psql -h <host> -U <user> -d golden_zeus < docker/postgres/init.sql
+docker compose up -d   # applies pending migrations on top
+```
 
-## Autor
+### Origin of the schema
+
+The original schema was restored from `legacy/golden_zeus.backup` (the legacy
+system's backup) and corrected before the dump was generated:
+
+- added auto-increment sequences to about 60 primary keys that had none (the
+  legacy system generated IDs by hand),
+- added missing indexes on foreign-key columns,
+- fixed the type of `motivo_garantia.id_motgar`, which was `date` instead of
+  integer,
+- normalized `paginas.pag_direc` (the route slug for each module), replacing
+  the original PHP file names with clean slugs.
+
+## System structure
+
+Access to each module is controlled per user group through a permission
+matrix (read / create / edit / delete), managed from
+**Administrar Accesos → Permisos**. Modules are grouped into:
+
+- **Mantenimiento y Seguridad**: customers, vehicles, staff, suppliers, catalogs
+- **Gestión de Compras**: purchase requests, purchase orders, purchase invoices, credit/debit notes, stock adjustments
+- **Gestión de Servicios**: vehicle intake, diagnosis, quote, work order, quality control
+- **Gestión de Facturación**: cash register open/close, invoicing, collections, cash count
+- **Gestión de Informes**: purchasing, service, invoicing and reference-data reports
+- **Configuraciones**: modules, pages, user manual
+- **Administrar Accesos**: users and permissions
+
+## Authentication and permissions
+
+- The authenticatable model is `App\Models\Usuario` (table `usuario`), not
+  Laravel's default `User`. Users log in with `usu_nick`, not with an email.
+- Legacy passwords are stored as MD5. `LoginController` validates against MD5
+  and transparently re-hashes the password with bcrypt on the first successful
+  login.
+- Permissions mirror the original `permisos` table: four booleans
+  (read/create/edit/delete) per (group, page). `Usuario::puedeAcceder($slug,
+  $accion)` checks them. The `permiso` middleware (`EnsurePermiso`) infers
+  `$accion` from the controller method (index/show → read, create/store →
+  create, edit/update → edit, destroy → delete).
+- `Route::permittedResource($slug, Controller::class)` (a macro in
+  `AppServiceProvider`) is equivalent to `Route::resource()` plus the `auth`
+  and `permiso:$slug` middleware.
+- The sidebar menu (`layouts/app.blade.php`) is built by `Usuario::menu()`,
+  which reads `modulos`, `paginas` and `permisos` for the logged-in user's
+  group.
+
+## Code conventions
+
+- Every table already has an Eloquent model in `app/Models/`, generated with
+  `php artisan zeus:generate-models` from the live `information_schema` and
+  `pg_constraint`. Primary keys use non-standard names (`id_cliente`, not
+  `id`). `$timestamps = false` is the default, except on the transactional
+  documents that carry an audit trail. Running the generator again skips
+  existing files unless you pass `--force`.
+- Simple single-table modules (e.g. `ciudad`, `cargo`) use a single
+  `index.blade.php` with Bootstrap 3 modals for create/edit/delete.
+- Modules with longer forms or foreign-key selects (e.g. `funcionario`,
+  `vehiculo`, `usuario`) use separate `create`/`edit` pages.
+- Header + detail transactional documents (`pedido`, `factura`, `ajuste`,
+  etc.):
+  - use full resource routes and a plain-JavaScript line editor (add/remove
+    row),
+  - wrap the header + detail writes in `DB::transaction()`,
+  - always recalculate totals on the server and never trust client-sent
+    values,
+  - are cancelled by voiding them (`id_estado` → ANULADO) rather than being
+    physically deleted, when the table has that column and/or other
+    documents reference it.
+- Module routes live in `routes/modulos/*.php` and are included automatically
+  by `routes/modulos.php`.
+
+## Docker infrastructure
+
+| File | Purpose |
+|---|---|
+| `docker/php/Dockerfile` | PHP-FPM image on `php:8.4.27-fpm-alpine`. Build dependencies are removed after compiling extensions. FPM health check. |
+| `docker/php/conf.d/zeus.ini` | OPcache, `America/Asuncion` timezone, upload limits, `expose_php=Off` |
+| `docker/php/php-fpm.d/zz-zeus.conf` | Process pool and `/ping` endpoint for the health check |
+| `docker/php/entrypoint.sh` | First-start setup (vendor, `.env`, `APP_KEY`, migrations) |
+| `docker/nginx/default.conf` | Security headers, gzip, static-asset caching. Only `public/index.php` is executed. |
+| `.dockerignore` | Keeps `.git`, `vendor/`, `legacy/` and `.env` out of the image |
+
+To upgrade PHP, change `PHP_VERSION` in `docker-compose.yml` and
+`docker/php/Dockerfile` together with `config.platform.php` in
+`composer.json`, then run `docker compose up -d --build`.
+
+## Author
 
 Miguel Villalba
 📧 mike.mavc27@gmail.com
 
-## Licencia
+## License
 
-Este proyecto está bajo la licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).

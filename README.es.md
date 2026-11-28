@@ -1,0 +1,203 @@
+# Sistema ZEUS
+
+[English](README.md) · **Español**
+
+Sistema de gestión para taller mecánico y venta de repuestos: clientes,
+vehículos, compras a proveedores, órdenes de trabajo, facturación y caja.
+
+Trabajo de tesis de **Miguel Ángel Villalba Cabañas** para optar al título de
+**Licenciatura en Análisis de Sistemas Informáticos**, presentado en
+noviembre de 2019.
+
+La versión original de la tesis fue desarrollada en PHP nativo (procedural,
+sin framework). Este año el proyecto fue actualizado y reescrito por completo
+en arquitectura MVC con Laravel, manteniendo la base de datos y la lógica de
+negocio original. El código PHP nativo de 2019 se conserva en
+[`legacy/`](legacy/) como referencia histórica.
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Backend | Laravel 13 sobre **PHP 8.4.27** (versión fija) |
+| Base de datos | PostgreSQL 16 |
+| Infraestructura | Docker Compose: PHP-FPM, Nginx, PostgreSQL, worker de colas |
+| Frontend | AdminLTE (Bootstrap 3), heredado y adaptado del sistema original |
+
+## Requisitos
+
+- Docker y Docker Compose v2
+
+No hace falta tener PHP, Composer ni PostgreSQL instalados en la máquina. Todo
+el stack, incluida la base de datos, corre en contenedores.
+
+## Puesta en marcha
+
+```sh
+cp .env.example .env        # opcional: se crea solo en el primer arranque
+docker compose up -d --build
+```
+
+La aplicación queda disponible en **http://localhost:8100**.
+
+En el primer arranque, el contenedor `app` hace lo siguiente de forma automática:
+
+1. corre `composer install` si falta `vendor/` (el código se monta como
+   volumen, así que el `vendor/` de la imagen queda oculto),
+2. crea `.env` a partir de `.env.example` si no existe,
+3. genera `APP_KEY` si está vacía,
+4. aplica las migraciones pendientes (`php artisan migrate --force`).
+
+El primer arranque puede tardar unos minutos mientras se instalan las
+dependencias. Nginx y el worker de colas esperan a que PHP-FPM esté sano
+(healthy).
+
+### Puertos en el host
+
+| Servicio | Por defecto | Variable en `.env` |
+|---|---|---|
+| Aplicación web | `8100` | `APP_PORT` |
+| PostgreSQL | `5433` | `DB_FORWARD_PORT` |
+
+### Comandos útiles
+
+```sh
+docker compose ps                         # estado y salud de cada servicio
+docker compose logs -f app                # logs de la aplicación / PHP-FPM
+docker compose exec app php artisan test  # correr los tests
+docker compose exec app php artisan tinker
+docker compose down                       # detener (conserva el volumen de la BD)
+docker compose down -v                    # detener Y borrar el volumen de la BD
+```
+
+## Acceso de prueba
+
+| Usuario | Contraseña | Grupo |
+|---|---|---|
+| `MAVC` | `123` | ROOT (acceso total) |
+| `LION` | `123` | Gerente General |
+
+## Base de datos
+
+Por defecto, `docker compose up` levanta un contenedor `db` con PostgreSQL 16
+(`postgres:16.14-alpine`). Si el volumen `db_data` está **vacío**, carga
+`docker/postgres/init.sql`, un dump completo del esquema y los datos ya
+corregidos. Si el volumen ya existe, Postgres ignora el dump y conserva los
+datos actuales. Para restaurar desde cero, corré `docker compose down -v` y
+después `docker compose up -d`.
+
+Los cambios de esquema posteriores al dump están en `database/migrations/` y
+se aplican solos al iniciar el contenedor `app`. Por ejemplo,
+`add_audit_timestamps_to_document_tables` agrega `created_at`/`updated_at` a
+las 19 tablas de documentos transaccionales. Las migraciones son idempotentes,
+así que se pueden correr sin problema sobre una BD que ya tiene las columnas.
+
+### Usar un PostgreSQL externo
+
+Editá `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME` y `DB_PASSWORD` en
+`.env`. Para cargar los datos iniciales en ese servidor:
+
+```sh
+docker run --rm -i -e PGPASSWORD=<contraseña> postgres:16-alpine \
+  psql -h <host> -U <usuario> -c "CREATE DATABASE golden_zeus"
+docker run --rm -i -e PGPASSWORD=<contraseña> postgres:16-alpine \
+  psql -h <host> -U <usuario> -d golden_zeus < docker/postgres/init.sql
+docker compose up -d   # aplica encima las migraciones pendientes
+```
+
+### Origen del esquema
+
+El esquema original se restauró desde `legacy/golden_zeus.backup` (el backup
+del sistema legacy) y se corrigió antes de generar el dump:
+
+- se agregaron secuencias de auto-incremento en unas 60 claves primarias que
+  no las tenían (el sistema legacy generaba los IDs a mano),
+- se agregaron índices faltantes en columnas de clave foránea,
+- se corrigió el tipo de `motivo_garantia.id_motgar`, que estaba tipado
+  `date` en vez de entero,
+- se normalizó `paginas.pag_direc` (el slug de ruta de cada módulo),
+  reemplazando los nombres de archivo PHP originales por slugs limpios.
+
+## Estructura del sistema
+
+El acceso a cada módulo se controla por grupo de usuario mediante una matriz
+de permisos (lectura / inserción / edición / borrado), administrable desde
+**Administrar Accesos → Permisos**. Los módulos están organizados en:
+
+- **Mantenimiento y Seguridad**: clientes, vehículos, funcionarios, proveedores, catálogos
+- **Gestión de Compras**: pedidos, órdenes de compra, facturas de compra, notas de crédito/débito, ajustes de stock
+- **Gestión de Servicios**: recepción de vehículos, diagnóstico, presupuesto, orden de trabajo, control de calidad
+- **Gestión de Facturación**: apertura/cierre de caja, facturación, cobros, arqueo
+- **Gestión de Informes**: reportes de compras, servicios, facturación y datos referenciales
+- **Configuraciones**: módulos, páginas, manual de usuario
+- **Administrar Accesos**: usuarios y permisos
+
+## Autenticación y permisos
+
+- El modelo autenticable es `App\Models\Usuario` (tabla `usuario`), no el
+  `User` por defecto de Laravel. El login es por `usu_nick`, no por email.
+- Las contraseñas legacy están en MD5. `LoginController` valida contra MD5 y
+  re-hashea la contraseña a bcrypt de forma transparente en el primer login
+  exitoso.
+- Los permisos replican la tabla `permisos` original: cuatro booleanos
+  (leer/insertar/editar/borrar) por (grupo, página).
+  `Usuario::puedeAcceder($slug, $accion)` los verifica. El middleware
+  `permiso` (`EnsurePermiso`) infiere `$accion` según el método del
+  controlador (index/show → leer, create/store → insertar, edit/update →
+  editar, destroy → borrar).
+- `Route::permittedResource($slug, Controller::class)` (una macro en
+  `AppServiceProvider`) equivale a `Route::resource()` más los middleware
+  `auth` y `permiso:$slug`.
+- El menú lateral (`layouts/app.blade.php`) lo arma `Usuario::menu()`, que lee
+  `modulos`, `paginas` y `permisos` según el grupo del usuario logueado.
+
+## Convenciones de código
+
+- Cada tabla ya tiene su modelo Eloquent en `app/Models/`, generado con
+  `php artisan zeus:generate-models` a partir de `information_schema` y
+  `pg_constraint` en vivo. Las claves primarias tienen nombres no estándar
+  (`id_cliente`, no `id`). Por defecto los modelos tienen
+  `$timestamps = false`, salvo los documentos transaccionales con auditoría.
+  Volver a correr el generador omite los archivos existentes, salvo que se
+  pase `--force`.
+- Los módulos simples de una sola tabla (ej. `ciudad`, `cargo`) usan un único
+  `index.blade.php` con modales Bootstrap 3 para crear/editar/borrar.
+- Los módulos con formularios más largos o selects de clave foránea (ej.
+  `funcionario`, `vehiculo`, `usuario`) usan páginas `create`/`edit`
+  separadas.
+- Los documentos transaccionales de cabecera + detalle (`pedido`, `factura`,
+  `ajuste`, etc.):
+  - usan rutas de recurso completas y un editor de líneas en JavaScript plano
+    (agregar/quitar fila),
+  - envuelven la escritura de cabecera + detalle en `DB::transaction()`,
+  - recalculan siempre los totales en el servidor, sin confiar nunca en lo
+    que envía el cliente,
+  - se cancelan con una "anulación" (`id_estado` → ANULADO) en vez de un
+    borrado físico, cuando la tabla tiene esa columna y/o la referencian otros
+    documentos.
+- Las rutas de los módulos están en `routes/modulos/*.php` y se incluyen
+  solas desde `routes/modulos.php`.
+
+## Infraestructura Docker
+
+| Archivo | Función |
+|---|---|
+| `docker/php/Dockerfile` | Imagen PHP-FPM sobre `php:8.4.27-fpm-alpine`. Las dependencias de compilación se eliminan después de compilar las extensiones. Healthcheck de FPM. |
+| `docker/php/conf.d/zeus.ini` | OPcache, zona horaria `America/Asuncion`, límites de subida, `expose_php=Off` |
+| `docker/php/php-fpm.d/zz-zeus.conf` | Pool de procesos y endpoint `/ping` para el healthcheck |
+| `docker/php/entrypoint.sh` | Preparación del primer arranque (vendor, `.env`, `APP_KEY`, migraciones) |
+| `docker/nginx/default.conf` | Cabeceras de seguridad, gzip, caché de assets estáticos. Solo se ejecuta `public/index.php`. |
+| `.dockerignore` | Deja `.git`, `vendor/`, `legacy/` y `.env` fuera de la imagen |
+
+Para actualizar PHP, cambiá `PHP_VERSION` en `docker-compose.yml` y en
+`docker/php/Dockerfile` junto con `config.platform.php` en `composer.json`, y
+después corré `docker compose up -d --build`.
+
+## Autor
+
+Miguel Villalba
+📧 mike.mavc27@gmail.com
+
+## Licencia
+
+Este proyecto está bajo la licencia MIT. Ver [LICENSE](LICENSE).
