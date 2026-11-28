@@ -40,7 +40,7 @@ class GestMaterialController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $gestiones = GestMaterial::with([
             'estado', 'funcionario', 'usuario',

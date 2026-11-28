@@ -34,7 +34,7 @@ class ControlCalidadController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $controles = ControlCalidad::with([
             'estado', 'sucursal', 'usuario',

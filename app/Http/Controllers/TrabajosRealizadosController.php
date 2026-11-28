@@ -32,7 +32,7 @@ class TrabajosRealizadosController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $trabajos = TrabajosRealizados::with([
             'estado', 'sucursal', 'usuario',

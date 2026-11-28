@@ -11,7 +11,7 @@ class CiudadController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $ciudades = Ciudad::query()
             ->when($buscar, fn ($q) => $q->whereRaw(

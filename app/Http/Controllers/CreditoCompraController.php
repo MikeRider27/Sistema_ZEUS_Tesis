@@ -30,8 +30,8 @@ class CreditoCompraController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $notas = NotaCreditocomp::with(['facturaCompra.proveedor', 'estado', 'sucursal', 'usuario'])
             ->when($buscar, fn ($q) => $q->whereRaw(

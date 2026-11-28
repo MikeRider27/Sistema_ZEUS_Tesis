@@ -24,8 +24,8 @@ class PedidoController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $pedidos = Pedido::with(['usuario', 'sucursal', 'estado'])
             ->when($buscar, fn ($q) => $q->whereRaw(

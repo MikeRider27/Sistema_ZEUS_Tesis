@@ -42,8 +42,8 @@ class FacturaCompraController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $facturas = FacturaCompra::with(['proveedor', 'estado', 'sucursal', 'usuario', 'ivaCompras'])
             ->when($buscar, fn ($q) => $q->whereRaw(

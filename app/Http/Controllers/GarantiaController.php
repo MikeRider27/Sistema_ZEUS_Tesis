@@ -16,7 +16,7 @@ class GarantiaController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         // NOTE: motivoGarantia is intentionally NOT eager-loaded here, and
         // we key/compare by getRawOriginal() below instead of the plain

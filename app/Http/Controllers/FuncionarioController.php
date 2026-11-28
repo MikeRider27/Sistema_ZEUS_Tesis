@@ -13,7 +13,7 @@ class FuncionarioController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $funcionarios = Funcionario::with(['cargo', 'ciudad'])
             ->when($buscar, fn ($q) => $q->whereRaw(

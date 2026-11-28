@@ -34,7 +34,7 @@ class PresupuestoController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $presupuestos = Presupuesto::with([
             'estado', 'sucursal', 'usuario', 'cliente',

@@ -10,8 +10,8 @@ class InformesComprasController extends Controller
 {
     public function index(Request $request): View
     {
-        $desde = $request->query('desde');
-        $hasta = $request->query('hasta');
+        $desde = $this->filtroFecha($request, 'desde');
+        $hasta = $this->filtroFecha($request, 'hasta');
 
         // El monto de una orden de compra no está almacenado directamente:
         // se calcula a partir de detalle_ord_compra (cantidad * material.precio).

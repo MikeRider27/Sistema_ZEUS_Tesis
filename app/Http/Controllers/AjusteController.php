@@ -33,8 +33,8 @@ class AjusteController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $ajustes = Ajuste::with(['usuario', 'sucursal', 'estado'])
             ->when($buscar, fn ($q) => $q->whereRaw('id_ajuste::text like ?', ['%'.$buscar.'%']))

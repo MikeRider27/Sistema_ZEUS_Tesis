@@ -11,7 +11,7 @@ class MarcaController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $marcas = Marca::query()
             ->when($buscar, fn ($q) => $q->whereRaw(

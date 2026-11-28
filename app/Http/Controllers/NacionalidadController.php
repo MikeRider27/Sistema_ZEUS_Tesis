@@ -11,7 +11,7 @@ class NacionalidadController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $nacionalidades = Nacionalidad::query()
             ->when($buscar, fn ($q) => $q->whereRaw(

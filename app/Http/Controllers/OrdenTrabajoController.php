@@ -32,7 +32,7 @@ class OrdenTrabajoController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $ordenes = OrdenTrabajo::with([
             'estado', 'sucursal', 'usuario', 'vehiculo',

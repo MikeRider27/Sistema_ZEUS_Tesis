@@ -18,7 +18,7 @@ class VehiculoController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $vehiculos = Vehiculo::with(['color', 'seguro'])
             ->when($buscar, fn ($q) => $q->whereRaw(

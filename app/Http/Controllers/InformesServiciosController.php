@@ -11,8 +11,8 @@ class InformesServiciosController extends Controller
 {
     public function index(Request $request): View
     {
-        $desde = $request->query('desde');
-        $hasta = $request->query('hasta');
+        $desde = $this->filtroFecha($request, 'desde');
+        $hasta = $this->filtroFecha($request, 'hasta');
 
         $ordenesPorEstado = OrdenTrabajo::query()
             ->join('estado', 'estado.id_estado', '=', 'orden_trabajo.id_estado')

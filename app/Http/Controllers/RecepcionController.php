@@ -43,7 +43,7 @@ class RecepcionController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $recepciones = Recepcion::with(['cliente', 'vehiculo', 'estado', 'sucursal'])
             ->when($buscar, fn ($q) => $q->where(function ($q) use ($buscar) {

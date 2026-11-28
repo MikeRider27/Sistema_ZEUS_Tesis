@@ -28,8 +28,8 @@ class OrdenCompraController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $ordenes = OrdCompra::with(['usuario', 'sucursal', 'estado', 'proveedor', 'pedido'])
             ->when($buscar, fn ($q) => $q->whereRaw(

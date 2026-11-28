@@ -27,8 +27,8 @@ class RemisionController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
-        $estado = $request->query('estado');
+        $buscar = $this->filtroTexto($request);
+        $estado = $this->filtroEntero($request, 'estado');
 
         $remisiones = Remision::with(['deposito', 'estado', 'usuario'])
             ->when($buscar, fn ($q) => $q->whereRaw(

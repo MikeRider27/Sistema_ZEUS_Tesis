@@ -46,11 +46,11 @@ class FacturaController extends Controller
 
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $facturas = Factura::with(['cliente', 'estado', 'timbrado', 'sucursal', 'usuario'])
             ->when($buscar, fn ($q) => $q->whereRaw(
-                "(id_factura || nro_factura || upper(tipo) || fecha::text) like upper(?)",
+                "(id_factura::text || nro_factura::text || upper(tipo) || fecha::text) like upper(?)",
                 ['%'.$buscar.'%']
             ))
             ->orderByDesc('id_factura')

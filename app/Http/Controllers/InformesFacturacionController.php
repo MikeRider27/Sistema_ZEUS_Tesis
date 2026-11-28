@@ -11,8 +11,8 @@ class InformesFacturacionController extends Controller
 {
     public function index(Request $request): View
     {
-        $desde = $request->query('desde');
-        $hasta = $request->query('hasta');
+        $desde = $this->filtroFecha($request, 'desde');
+        $hasta = $this->filtroFecha($request, 'hasta');
 
         $porCliente = Factura::query()
             ->join('cliente', 'cliente.id_cliente', '=', 'factura.id_cliente')
