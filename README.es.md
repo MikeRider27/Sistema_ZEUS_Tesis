@@ -247,6 +247,25 @@ se registra en la tabla `factura_electronica` y se envía en segundo plano
 | `docker/nginx/default.conf` | Cabeceras de seguridad, gzip, caché de assets estáticos. Solo se ejecuta `public/index.php`. |
 | `.dockerignore` | Deja `.git`, `vendor/`, `legacy/` y `.env` fuera de la imagen |
 
+### Rendimiento en Docker Desktop (Windows/macOS)
+
+Los archivos montados desde el equipo anfitrión son unas 700 veces más
+lentos de acceder desde el contenedor que su propio disco (medido: 25 s
+contra 34 ms para recorrer `vendor/`). Por eso `vendor/` y
+`storage/framework` viven en volúmenes de Docker (`vendor`, `framework`) en
+vez del montaje, y el contenedor `app` precompila rutas, eventos y vistas al
+arrancar. Las páginas responden en ~50–150 ms.
+
+Mientras desarrollás:
+
+- Después de editar archivos en `routes/`, corré
+  `docker compose exec app php artisan route:cache` (o reiniciá `app`).
+- `composer require` se corre dentro del contenedor
+  (`docker compose exec app composer require ...`); las dependencias se
+  reinstalan solas al arrancar cuando cambia `composer.lock`.
+- El `vendor/` de tu editor en el host puede estar desactualizado; no se usa
+  al ejecutar.
+
 Para actualizar PHP, cambiá `PHP_VERSION` en `docker-compose.yml` y en
 `docker/php/Dockerfile` junto con `config.platform.php` en `composer.json`, y
 después corré `docker compose up -d --build`.

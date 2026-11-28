@@ -10,6 +10,13 @@ x-php: &php
   restart: unless-stopped
   volumes:
     - .:/var/www/html
+    # Performance: on Docker Desktop (Windows/macOS) every file access through
+    # the bind mount above crosses into the host filesystem, which is ~700x
+    # slower than the container's own disk. vendor/ (~9,000 files read on
+    # every request) and compiled views live in named volumes instead; your
+    # source code (app/, resources/, routes/...) stays bind-mounted.
+    - vendor:/var/www/html/vendor
+    - framework:/var/www/html/storage/framework
   networks:
     - zeus
 
@@ -73,6 +80,8 @@ services:
 
 volumes:
   db_data:
+  vendor:
+  framework:
 
 networks:
   zeus:

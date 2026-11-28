@@ -241,6 +241,23 @@ worker), so a SIFEN outage never blocks a sale.
 | `docker/nginx/default.conf` | Security headers, gzip, static-asset caching. Only `public/index.php` is executed. |
 | `.dockerignore` | Keeps `.git`, `vendor/`, `legacy/` and `.env` out of the image |
 
+### Performance on Docker Desktop (Windows/macOS)
+
+Files bind-mounted from the host are ~700x slower to access from the
+container than its own disk (measured: 25 s vs 34 ms to stat `vendor/`).
+That's why `vendor/` and `storage/framework` live in named volumes
+(`vendor`, `framework`) instead of the bind mount, and the app container
+precompiles routes, events and views on start. Pages answer in ~50–150 ms.
+
+Consequences while developing:
+
+- After editing files in `routes/`, run
+  `docker compose exec app php artisan route:cache` (or restart `app`).
+- `composer require` must run inside the container
+  (`docker compose exec app composer require ...`); dependencies are
+  reinstalled automatically on start whenever `composer.lock` changes.
+- Your editor's `vendor/` on the host may be stale; it isn't used at runtime.
+
 To upgrade PHP, change `PHP_VERSION` in `docker-compose.yml` and
 `docker/php/Dockerfile` together with `config.platform.php` in
 `composer.json`, then run `docker compose up -d --build`.
