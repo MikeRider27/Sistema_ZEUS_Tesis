@@ -27,23 +27,29 @@ class Usuario extends Authenticatable
         return strlen($this->usu_clave) === 32 && ctype_xdigit($this->usu_clave);
     }
 
+    /** @var array<string, Permisos>|null permissions keyed by page slug, loaded once per request */
+    private ?array $permisosPorPagina = null;
+
+    private $menuCache = null;
+
     public function puedeAcceder(string $modulo, string $accion): bool
     {
-        $pagina = Paginas::where('pag_direc', $modulo)->first();
+        // Listings call this once per row and action, so load the whole
+        // group's permission matrix in a single query and reuse it.
+        $this->permisosPorPagina ??= Permisos::query()
+            ->join('paginas', 'paginas.id_pag', '=', 'permisos.id_pag')
+            ->where('permisos.id_grupo', $this->id_grupo)
+            ->get(['paginas.pag_direc', 'permisos.leer', 'permisos.insertar', 'permisos.editar', 'permisos.borrar'])
+            ->keyBy('pag_direc')
+            ->all();
 
-        if (! $pagina) {
-            return false;
-        }
-
-        $permiso = Permisos::where('id_grupo', $this->id_grupo)
-            ->where('id_pag', $pagina->id_pag)
-            ->first();
+        $permiso = $this->permisosPorPagina[$modulo] ?? null;
 
         if (! $permiso) {
             return false;
         }
 
-        return match ($accion) {
+        return (bool) match ($accion) {
             'leer' => $permiso->leer,
             'insertar' => $permiso->insertar,
             'editar' => $permiso->editar,
@@ -58,7 +64,7 @@ class Usuario extends Authenticatable
      */
     public function menu()
     {
-        return Modulos::whereHas('paginas.permisos', function ($q) {
+        return $this->menuCache ??= Modulos::whereHas('paginas.permisos', function ($q) {
             $q->where('id_grupo', $this->id_grupo)->where('leer', true);
         })
             ->with(['paginas' => function ($q) {
