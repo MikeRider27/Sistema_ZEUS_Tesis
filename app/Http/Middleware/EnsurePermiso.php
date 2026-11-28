@@ -27,9 +27,17 @@ class EnsurePermiso
     public function handle(Request $request, Closure $next, string $modulo, ?string $accion = null): Response
     {
         $usuario = $request->user();
-        $accion ??= self::ACCION_POR_METODO[$request->route()?->getActionMethod()] ?? 'leer';
+        $accion ??= self::ACCION_POR_METODO[$request->route()?->getActionMethod()] ?? null;
 
-        if (! $usuario || ! $usuario->puedeAcceder($modulo, $accion)) {
+        // Secure by default: a non-CRUD method that only reads (GET/HEAD)
+        // needs "leer"; one that changes data must declare its action
+        // explicitly (->middleware('permiso:slug,editar')), otherwise a
+        // read-only group could trigger it.
+        if ($accion === null) {
+            $accion = $request->isMethodSafe() ? 'leer' : null;
+        }
+
+        if (! $usuario || $accion === null || ! $usuario->puedeAcceder($modulo, $accion)) {
             abort(403, 'No tiene permiso para acceder a este recurso.');
         }
 

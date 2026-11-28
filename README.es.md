@@ -183,6 +183,34 @@ de permisos (lectura / inserción / edición / borrado), administrable desde
   `label`…), así que las vistas nuevas solo necesitan las clases habituales
   de AdminLTE/Bootstrap 3. Evitá los colores inline: rompen la consistencia.
 
+## Seguridad
+
+- **Valores por defecto seguros para producción:** `APP_ENV=production`,
+  `APP_DEBUG=false` (activá `APP_DEBUG=true` solo en tu máquina: muestra
+  trazas, SQL y rutas internas a cualquiera que provoque un error).
+- **La base de datos solo se publica en `127.0.0.1`.** Nunca expongas el
+  puerto 5433 a la red y cambiá `DB_PASSWORD` antes de un despliegue real.
+- **Cambiá las contraseñas de prueba** (`MAVC`/`LION` → `123`) antes de usar
+  el sistema en serio. Las contraseñas nuevas requieren al menos 8
+  caracteres, con letras y números.
+- **Fuerza bruta en el login:** 5 intentos por minuto por usuario + IP, y 20
+  cada 15 minutos por usuario desde cualquier IP. Un usuario inexistente
+  tarda lo mismo en rechazarse que una contraseña incorrecta, así no se
+  pueden adivinar usuarios válidos.
+- **XSS:** nunca pongas salida de Blade dentro de manejadores inline
+  (`onclick="...{{ $x }}"`); usá atributos `data-*` y leelos desde JS. El
+  JavaScript que arma HTML debe pasar el texto de la base por `zeusEsc()`.
+  Los botones de borrar/anular usan `<form data-confirm="...">`.
+- **Filtros de búsqueda:** pasan por `filtroTexto()`, `filtroEntero()` y
+  `filtroFecha()` (en el `Controller` base), que descartan valores mal
+  formados antes de que lleguen a PostgreSQL.
+- **Permisos:** una acción de controlador que no sea CRUD y modifique datos
+  debe declarar su acción (`permiso:slug,editar`); si no, se rechaza.
+- `App\Http\Middleware\SecurityHeaders` envía Content-Security-Policy,
+  `X-Frame-Options`, `Permissions-Policy` y `no-store` en páginas con sesión.
+- Detrás de HTTPS, configurá `SESSION_SECURE_COOKIE=true`.
+- `tests/Feature/SecurityTest.php` protege estas reglas.
+
 ## Infraestructura Docker
 
 | Archivo | Función |

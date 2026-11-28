@@ -179,6 +179,33 @@ matrix (read / create / edit / delete), managed from
   new views only need the usual AdminLTE/Bootstrap 3 classes. Avoid inline
   colours: they break the consistent look.
 
+## Security
+
+- **Defaults are production-safe:** `APP_ENV=production`, `APP_DEBUG=false`
+  (set `APP_DEBUG=true` only on your own machine; it shows stack traces,
+  SQL and internal paths to anyone who triggers an error).
+- **The database is only published on `127.0.0.1`.** Never expose port 5433
+  to the network, and change `DB_PASSWORD` from the demo value before any
+  real deployment.
+- **Change the demo passwords** (`MAVC`/`LION` → `123`) before real use. New
+  passwords need at least 8 characters with letters and numbers.
+- **Login brute force:** 5 attempts per minute per username + IP, and 20 per
+  15 minutes per username from any IP; unknown users take the same time to
+  reject as wrong passwords, so valid usernames can't be guessed.
+- **XSS:** never put Blade output inside inline event handlers
+  (`onclick="...{{ $x }}"`); use `data-*` attributes and read them from JS.
+  JavaScript that builds HTML must pass database text through `zeusEsc()`.
+  Delete/void buttons use `<form data-confirm="...">`.
+- **Query filters** go through `filtroTexto()`, `filtroEntero()` and
+  `filtroFecha()` (base `Controller`), which drop malformed input instead of
+  letting it reach PostgreSQL.
+- **Permissions:** a non-CRUD controller action that changes data must
+  declare its action (`permiso:slug,editar`); otherwise it is denied.
+- `App\Http\Middleware\SecurityHeaders` sends a Content-Security-Policy,
+  `X-Frame-Options`, `Permissions-Policy` and `no-store` for logged-in pages.
+- Behind HTTPS, set `SESSION_SECURE_COOKIE=true`.
+- `tests/Feature/SecurityTest.php` guards these rules.
+
 ## Docker infrastructure
 
 | File | Purpose |

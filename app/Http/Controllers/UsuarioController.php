@@ -11,13 +11,14 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 class UsuarioController extends Controller
 {
     public function index(Request $request): View
     {
-        $buscar = $request->query('buscar');
+        $buscar = $this->filtroTexto($request);
 
         $usuarios = Usuario::with(['funcionario', 'grupo', 'sucursal', 'estado'])
             ->when($buscar, fn ($q) => $q->whereRaw(
@@ -97,7 +98,7 @@ class UsuarioController extends Controller
             'id_grupo' => ['required', 'integer', 'exists:grupo,id_grupo'],
             'id_sucursal' => ['required', 'integer', 'exists:sucursal,id_sucursal'],
             'id_estado' => ['required', 'integer', 'exists:estado,id_estado'],
-            'password' => [$usuario ? 'nullable' : 'required', 'string', 'min:4'],
+            'password' => [$usuario ? 'nullable' : 'required', 'string', Password::min(8)->letters()->numbers()],
         ]);
 
         unset($data['password']);
